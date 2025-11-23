@@ -1,0 +1,139 @@
+LATEST UI ANALYSIS: HEADER + LEFT PANEL (Dashboard)
+Date: 2025-08-19
+Target: Document structure, data, and JS behavior so this can be re-implemented without breaking current logic.
+
+====================================================
+HEADER (resources/views/components/social/header.blade.php)
+====================================================
+Structure:
+- <header class="header-nav"> -> <div class="header-content">
+  1) Logo Section
+     - Anchor to route('social.dashboard')
+     - Image: public/images/shoolini-logo-white.webp
+
+  2) Search Section
+     - Form GET to route('users.search') with input name="q"
+     - Input has class .search-input; initial value is request('q')
+     - Magnifier lucide icon inlined (SVG)
+
+  3) Navigation Icons (.nav-icons)
+     - Home: route('social.dashboard')
+       <a class="nav-icon" data-action="home">
+     - Clubs & Communities (Network): route('clubs.index')
+       <a class="nav-icon {{ request()->is('clubs*') ? 'active' : '' }}" data-action="network">
+     - Globe: url('/globe')
+       <a class="nav-icon" data-action="jobs">
+     - Chat/Messaging: route('chat.index')
+       <a class="nav-icon" data-action="messaging"> + <span class="nav-badge" hidden by default>
+     - Notifications: <a class="nav-icon" data-action="notifications" onclick="toggleNotifications(event)"> + <span class="nav-badge">
+     - Profile avatar: route('profile.show'), shows Auth::user()->profile_picture_url (fallback to /images/avatar5.png)
+
+  4) Notification Dropdown (id="notificationDropdown")
+     - Hidden by default (style="display:none")
+     - Header with title and Close button (calls toggleNotifications)
+     - Content container .notification-content (filled dynamically)
+     - Footer link: View all notifications
+     - Inlined small CSS for loading skeletons
+
+  5) Header JS: public/js/components/header.js
+     - toggleNotifications(event):
+       • Toggles dropdown visibility
+       • On open: renders 5 skeleton items, then fetches /notifications (Accept: application/json)
+       • If json.success:
+         - Updates notifications badge count (.nav-icon[data-action="notifications"] .nav-badge)
+         - Renders each notification as .activity-item with .activity-dot (read/unread), title, message, and timestamp
+         - On click of a notification: POST /notifications/{id}/read with CSRF token, then navigate to action_url if provided
+       • Adds outside click handler to close dropdown
+     - Initializes lucide icons if available
+     - Helper functions: getCsrf(), escapeHtml(s)
+
+CSS/DOM Contracts (implied by JS):
+- #notificationDropdown exists and contains .notification-content
+- .nav-icon[data-action] structure exists; for notifications a .nav-badge span is present
+- Lucide icons rely on window.lucide.createIcons()
+
+Additional JS from dashboard affecting header:
+- public/js/social/college-dashboard.js -> setupNavigation():
+  • Attaches click to .nav-icon[data-action]
+  • Allows native navigation for actions messaging (/chat), jobs (/globe), network (/clubs) when href exists
+  • For other actions, prevents default and toggles active state as needed (no heavy SPA routing currently)
+- setupSearch():
+  • Debounced client-side stub; when typing > 2 chars, logs performSearch(query) and provides clearSearchResults()
+  • Server search is still via form submit (action route('users.search'))
+
+Data dependencies:
+- CSRF token meta is ensured by header blade (sets once via app('request')->hasHeaderRendered)
+- Auth::user() for profile avatar and profile link
+
+====================================================
+LEFT PANEL (within resources/views/social/college-dashboard.blade.php)
+====================================================
+Overall container: <aside class="left-sidebar">
+
+1) Profile Card (.profile-card)
+   - Cover Photo: static Unsplash image
+   - Profile Avatar (over cover): Auth::user()->profile_picture_url with fallback /images/avatar5.png
+   - Profile Info (dynamic via PHP):
+     • displayName: $authUser->name
+     • department: picks from ->department/->dept/->faculty_department
+     • counts: posts_count (or posts relation count), followers_count, following_count
+     • location: location/current_city/hometown; headline fallback from headline/job_title/current_position/user_type
+     • course/year: current_course or degree or designation; year or graduation batch
+     • specialization: specialization/field_of_study/research_area/subjects_teaching; locOrAlt: location or university
+     • Renders values and titles in two rows (Course/Year) and (Specialization/Location)
+   - Stats section (static demo numbers currently): Visitors 24, Engagements 18
+   - Optional Premium/Project section: if $authUser->current_project present, show under "Ongoing Projects" with icon + text
+   - Quick Links (conditional):
+     • Mentor name link if exists (route('profile.show') placeholder)
+     • Current goal if exists
+     • Two static quick links: Build portfolio website, Prepare for tech interviews
+
+2) Mentor Section (.mentor-card)
+   - Title: Your Mentor
+   - Mentor info: static dummy data (avatar, name, role) and status indicator (Available for chat)
+   - Goals list with three items marked completed/active/pending
+   - Actions:
+     • Primary: Chat with Mentor (button with icon)
+     • Secondary: View Mentorship Goals
+   - No direct JS handlers bound in repo; buttons are presentational placeholders
+
+CSS/Behavioral expectations (from global CSS):
+- Uses many CSS variables (e.g., --accent-red, --secondary-bg) defined in public/css/social/college-dashboard.css root
+- .hover-lift, .scale-on-hover etc. provide subtle animations
+- Sticky left/right sidebars at certain breakpoints handled via CSS (left sidebar hidden on mobile)
+
+Interplay with main JS:
+- No direct event listeners specifically for left sidebar in college-dashboard.js
+- Lucide icons autoinit ensures icons render in mentor card and quick links
+
+====================================================
+REPLICATION NOTES (for future re-implementation)
+====================================================
+- Keep DOM hooks and class names stable where JS depends on them:
+  • Header: #notificationDropdown, .notification-content, .nav-icon[data-action], .nav-badge, .search-input
+  • Ensure CSRF meta present in <head>; header blade injects it if not already present
+- Preserve routes and navigation:
+  • Home -> route('social.dashboard')
+  • Clubs -> route('clubs.index') (request()->is('clubs*') sets active)
+  • Globe -> url('/globe')
+  • Chat -> route('chat.index')
+  • Profile -> route('profile.show')
+- Notifications API and endpoints used by JS:
+  • GET /notifications returns { success, unread_count, data: [ { id, title, message, created_at, read_at, action_url } ] }
+  • POST /notifications/{id}/read marks a notification as read (CSRF required)
+- Search behavior:
+  • Server-side GET to users.search handles actual results; JS only provides client-side debounce UX if enhanced later
+- Left panel data model (from Auth::user()):
+  • name, user_type, profile_picture_url, department variants, followers_count, following_count, posts_count/posts, location/current_city/hometown, headline/job_title/current_position, current_course/degree/designation, year_of_study/graduation_year, specialization/field_of_study/research_area/subjects_teaching, university, current_project, mentor_name, current_goal
+
+====================================================
+MIGRATION/SWAP STRATEGY
+====================================================
+- When swapping UI:
+  1) Keep header blade component include path the same (@include('components.social.header')) so pages reuse the shared header.
+  2) Maintain data-action attributes on nav icons and IDs/classes used by header.js.
+  3) Ensure CSRF meta is present before any AJAX.
+  4) For left panel, keep PHP variable derivation so the UI degrades gracefully if a field is missing.
+  5) Avoid renaming classes used by CSS variables and animations unless CSS is also ported.
+
+End of document.

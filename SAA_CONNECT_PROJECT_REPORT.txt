@@ -1,0 +1,108 @@
+SAA CONNECT – PROJECT REPORT
+Shoolini University
+Date: 18 Aug 2025
+
+1) Executive Summary
+SAA Connect is a university social platform for Shoolini University that brings Alumni, Students, and Faculty together. It enables mentorship, collaboration, clubs and events management, and a modern social feed. The platform replaces scattered manual processes (like Google Forms for club hiring and event participation) with a single, accountable system that creates reliable records and history. Alumni gain leadership and monetization opportunities; students get trust-based mentorship and discovery; faculty collaborate with students and alumni on projects.
+
+2) Vision and Problem Statement
+• Vision: A trusted, university‑anchored network where alumni guide students, faculty collaborates with both, and clubs/events/projects are managed end‑to‑end with clear accountability.
+• Problems today:
+  - Manual club hiring and event registrations via separate forms.
+  - Missing archives/history and poor accountability of decisions.
+  - Difficult discovery of mentors and collaborators; low continuity year to year.
+  - Limited incentives and pathways for alumni leadership and contribution.
+
+3) Objectives
+• Provide a safe, verified community tied to university identity.
+• Streamline clubs and events to reduce manual work and improve transparency.
+• Enable trust‑based mentorship matching and guidance for students.
+• Create leadership and monetization pathways for alumni.
+• Support faculty‑student collaboration on projects and initiatives.
+
+4) Stakeholders and Benefits
+• Alumni: Leadership roles, mentor visibility, ability to offer sessions/workshops (monetization under university guidelines), reputation building, impact tracking.
+• Students: Trusted mentors, simpler club workflows, event discovery and registration, portfolio building, supportive community.
+• Faculty: Collaboration with students/alumni on research and projects, simplified oversight of clubs/events.
+• University Admin: Single source of truth, records and archives, auditability, better experience for campus life.
+
+5) Platform Features (Current + Near‑Term)
+A) Social Experience
+- Dashboard feed with modern posts (images, captions, engagement actions).
+- Stories & Quick Create: flip‑card actions and modal composer for posting.
+- Profiles: Full‑page profiles with stats (posts/followers/following), bio, education details; follow/unfollow.
+- Search: Header people search; club search and filters on clubs page.
+- Notifications: Recent activity dropdown (likes, comments, follows, etc.).
+- Messaging: Entry point for 1:1 chat from the header.
+
+B) Clubs & Communities (Accountability Focus)
+- Clubs Directory & Details: Integrated into the dashboard layout with a top toolbar (search + filters), a center hero (club ring with orbiting members), informative cards (about/events), and a right‑side club list.
+- Filtering: Quick filter buttons by category; selection updates details and gallery instantly.
+- Memberships: “Your Memberships” page to see joined clubs.
+- Applications & Workflows: Join‑club application endpoints preserved and ready for UI enablement, replacing ad‑hoc Google Forms and building consistent records.
+- Archives & History: Designed to store membership and participation history for accountability.
+
+C) Mentorship & Collaboration (Vision to Implementation)
+- Mentorship: Alumni opt‑in as mentors; students request mentorship by interests, department, or goals, within a trusted, verified context.
+- Collaboration: Faculty can post project calls; students and alumni can form teams and track progress.
+- Leadership & Monetization: Alumni can lead initiatives and optionally list paid/monetized offerings (sessions, workshops) under university policies.
+
+D) Events Lifecycle (Reducing Manual Work)
+- Event creation and publishing, with clear eligibility and capacity.
+- In‑platform registration and optional approvals instead of manual forms.
+- Participation logs, attendance, feedback, and post‑event archives.
+
+6) Why This Matters (Outcomes)
+- Accountability: Every important action creates a record; decisions are traceable.
+- Efficiency: Less manual processing for clubs, events, and mentorship.
+- Continuity: Institutional memory—records survive leadership changes.
+- Engagement: Alumni have visible roles and value; students get quality guidance.
+- Safety & Trust: University context and verified users reduce uncertainty.
+
+7) User Journey Highlights
+- Student: Joins the platform, completes profile, browses the feed, discovers and filters clubs, applies and tracks memberships, registers for events, and requests mentorship in areas that matter.
+- Alumni: Registers as a mentor, sets interests and availability, shares posts/sessions, and can list paid offerings when appropriate.
+- Faculty: Opens a project call, assembles a team with students/alumni, runs activities with clear records.
+
+8) Current Implementation Summary (Non‑Technical)
+- Consistent App Shell: Header, left sidebar nav, and content areas across pages.
+- Feed & Profiles: Clean UI, robust avatars, reliable posting via modal composer.
+- Clubs Page: Static design embedded into the dashboard scaffold; top toolbar (search + filters), center hero ring, right‑hand list; desktop responsive. Avatar placeholders ensure visuals always render.
+- Memberships View: Track your active clubs; application flow preserved for quick enablement.
+- Notifications & Messaging: Accessible from the header.
+- Search: People search in header; club search and filters on the clubs page.
+- Documentation: Setup notes, security review, and implementation guides included in the repo.
+
+9) Data & Accountability Model (Plain Language)
+- Memberships, applications, and event participation become saved records.
+- Each record links to verified users and clubs/events, producing a trustworthy history.
+- Future exports and audit views will allow departmental reviews by time, club, or user.
+
+10) Roadmap (Selected)
+- Mentorship UI: Mentor profiles, matching, scheduling, and feedback loops.
+- Clubs Admin: Review queue for applications, role management (member/officer), renewal cycles.
+- Events Full Stack: Creation → registration → attendance → feedback → archiving.
+- Monetization: Alumni storefronts/offerings under university policies with transparent listings.
+- Analytics: Engagement and participation dashboards for admins/club leaders.
+- Mobile & PWA: Enhanced responsive layouts and installable app experience.
+
+11) Risks & Mitigations
+- Adoption: Onboarding content and in‑app guidance to help new users.
+- Privacy: Role‑based visibility; consent‑driven mentorship features.
+- Quality: Verified identity via university accounts; reporting and moderation flows.
+- Continuity: Clear admin roles and data exports ensure longevity beyond cohorts.
+
+12) Team & Credits
+- Project Manager: Mrizzu Jyoti Saikiya
+- Backend & Technicals: Vibhor Tiwari
+- Documentation & Survey: Kavlin Kaur
+- Technical Support: Yash Rathi
+- Testing & Debugging: Keshav Chauhan
+
+13) Conclusion
+SAA Connect aligns with Shoolini University’s goals to create a vibrant, accountable, and impactful community. By unifying alumni, students, and faculty—and digitizing clubs, events, and mentorship—the platform reduces manual work, improves trust and continuity, and opens real pathways for leadership, learning, and growth.
+
+14) Appendices (for future editions)
+- Process maps for club applications and event participation.
+- Mentor/mentee journey templates and outcomes tracking.
+- Admin governance policies and data retention guidelines.
