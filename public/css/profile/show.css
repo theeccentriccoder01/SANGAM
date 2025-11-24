@@ -1,0 +1,262 @@
+/* Styles for resources/views/profile/show.blade.php */
+
+/* Page container (same spacing as edit page) */
+.profile-min {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-top: 92px;
+    /* below fixed header */
+}
+
+/* Top section: avatar + info + actions */
+.profile-top {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 16px;
+}
+
+.profile-top .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 3px solid var(--accent-red);
+    background: #f3f4f6;
+}
+
+.profile-top .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-top .info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+}
+
+.profile-top .info .name {
+    grid-column: 1 / -1;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.profile-top .info .sub {
+    grid-column: 1 / -1;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.profile-top .info .label {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.profile-top .info .field {
+    font-size: 14px;
+    color: #111827;
+}
+
+.profile-top .actions {
+    display: flex;
+    gap: 8px;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    font-size: 12px;
+    color: #374151;
+}
+
+/* Posts grid */
+.posts-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.grid-item {
+    display: block;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.grid-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.grid-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    font-size: 12px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
+    color: #fff;
+}
+
+.text-muted {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .profile-top {
+        grid-template-columns: 72px 1fr;
+    }
+
+    .profile-top .actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* New details section styling to improve spacing and readability */
+.profile-details {
+    padding: 16px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* New profile header card */
+.profile-header-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px -12px rgba(0,0,0,.08);}
+.profile-cover{height:180px;background-size:cover;background-position:center;}
+.profile-header-content{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:16px;}
+.profile-avatar-wrap{margin-top:-60px;width:120px;height:120px;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 22px -10px rgba(0,0,0,.25)}
+.profile-avatar-lg{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.profile-name{margin:0;font-size:22px;font-weight:800;color:#111827;font-family:var(--font-family-heading)}
+.profile-bio{margin:4px 0 0;color:#6b7280;font-size:13px}
+.profile-stat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;margin-bottom:8px}
+.profile-actions{display:flex;gap:8px;align-items:center}
+.action-pill.secondary{background:#f8fafc;color:#111827;border:1px solid #e5e7eb}
+.action-pill.danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+
+/* Tabs */
+.profile-tabs{display:flex;gap:6px;padding:10px 12px;border-top:1px solid #e5e7eb;background:#fff}
+.tab-link{padding:8px 12px;border-radius:9999px;border:1px solid #e5e7eb;background:#fff;color:#374151;font-weight:600;font-size:12px;cursor:pointer}
+.tab-link.active{background:linear-gradient(135deg,#DC143C,#ff2b55);border-color:transparent;color:#fff}
+.tab-panel{display:none;margin-top:12px}
+.tab-panel.active{display:block}
+
+/* Edit overlays */
+.profile-cover{position:relative}
+
+.detail-item .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.detail-item .field {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Profile content grid (Info + Posts) */
+.profile-spa{max-width:1100px;margin:0 auto;padding:0 12px}
+.profile-header-card{margin-bottom:12px}
+.profile-content-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:12px}
+.post-col{max-width:720px}
+@media (max-width: 1024px){.profile-content-grid{grid-template-columns:1fr}}
+
+/* Info column sections */
+.info-col .profile-intro{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+.section-title{margin:0 0 8px 0;font-size:16px;font-weight:700;color:#111827}
+.intro-text{font-size:14px;color:#374151;margin:0 0 8px 0}
+.intro-list{list-style:none;padding:0;margin:8px 0 0 0;display:grid;gap:6px}
+.intro-ico{margin-right:6px}
+.title-box{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.title-link{font-size:12px;color:#dc2626;text-decoration:none}
+.title-link:hover{text-decoration:underline}
+.photo-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.photo-box img{width:100%;height:90px;object-fit:cover;border-radius:8px;display:block}
+.muted{color:#6b7280;font-size:12px;margin:0 0 6px}
+.friends-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.friends-box div{text-align:center}
+.friends-box img{width:90px;height:90px;object-fit:cover;border-radius:12px;border:1px solid #e5e7eb;display:block;margin:0 auto 6px}
+.friends-box p{margin:0;font-size:12px;color:#374151}
+.empty-note{font-size:12px;color:#6b7280}
+
+/* Make left info column sticky for better navigation */
+.info-col{position:sticky;top:84px;align-self:start;height:fit-content}
+
+/* Lightweight composer */
+.write-post-container{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:12px}
+.write-post-container .user-profile{display:flex;gap:10px;align-items:center}
+.write-post-container .user-profile img{width:40px;height:40px;border-radius:9999px;object-fit:cover;border:2px solid rgba(220,20,60,.2)}
+.composer-link{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:9999px;color:#6b7280;text-decoration:none}
+.composer-link:hover{background:#f9fafb}
+.add-post-links{display:flex;gap:12px;margin-top:10px;color:#6b7280;font-size:12px}
+
+/* Tighter post spacing and readable text within profile only */
+.profile-spa .post-card{margin-bottom:12px}
+.profile-spa .post-title{margin-top:4px;margin-bottom:6px}
+.profile-spa .post-text{line-height:1.55}
+
+/* Post menu dropdown */
+.post-header{position:relative}
+.pm-dropdown{position:absolute;top:36px;right:8px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.08);padding:6px;min-width:140px;z-index:20;display:none}
+.post-menu[aria-expanded="true"] + .pm-dropdown{display:block}
+.post-delete-action{display:block;width:100%;text-align:left;background:#fff;border:none;color:#b91c1c;padding:8px 10px;border-radius:8px;cursor:pointer}
+.post-delete-action:hover{background:#fef2f2}
+
+/* Comments UI */
+.comments-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.comment-item{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px}
+.comment-item.extra{display:none}
+.comments-toggle{background:none;border:none;color:#2563eb;cursor:pointer;padding:0;margin-top:6px}
+.comment-input-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.comment-input{flex:1;padding:8px 10px;border:1px solid #e5e7eb;border-radius:20px}
+.comment-send{background:var(--accent-red);color:#fff;border:none;border-radius:16px;padding:6px 10px;cursor:pointer}
+.comment-send:hover{opacity:.95}
+
+/* Utilities */
+.mt-12{margin-top:12px}
+
+/* Center feed spans two columns when sidebars exist */
+.center-feed-span{grid-column:span 2}

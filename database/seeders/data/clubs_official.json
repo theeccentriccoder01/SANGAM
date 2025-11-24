@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Raag Rang – Music Club",
+    "slug": "raag-rang-music-club",
+    "faculty_name": "Dr. Meenakshi Vashishta",
+    "short_description": "Brings music lovers together through workshops, jam sessions, and performances.",
+    "description": "A student-led space to learn, collaborate, and perform music across genres. Members refine skills, host stage events, and keep campus buzzing with melodies.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Satrangi Strokes – Art Club",
+    "slug": "satrangi-strokes-art-club",
+    "faculty_name": "Dr. Priyanka Aggarwal",
+    "short_description": "Encourages visual arts, craft, murals, and campus beautification.",
+    "description": "A creative collective for painting, design and installations. The club curates exhibitions, runs art drives, and leads campus beautification projects.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Drishyam – Photography Club",
+    "slug": "drishyam-photography-club",
+    "faculty_name": null,
+    "short_description": "Captures campus life and trains members in photography and editing.",
+    "description": "From fundamentals to advanced shoots, Drishyam mentors students in composition, lighting and storytelling through photos, covering events across campus.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1470173274384-c4e8e2f9c3c1?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Saksham – Dance Club",
+    "slug": "saksham-dance-club",
+    "faculty_name": null,
+    "short_description": "Performs and trains across classical, contemporary, and hip-hop.",
+    "description": "A vibrant team that hosts auditions, practice camps and stage acts at fests. Members explore multiple styles and collaborate on choreography.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Himshobla Club",
+    "slug": "himshobla-club",
+    "faculty_name": null,
+    "short_description": "Celebrates Himachali culture through music, dance, and traditions.",
+    "description": "Showcases the region’s folk heritage via performances, festivals, and campus showcases, helping new students connect with local culture.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1545324418-998837d64677?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "PRISM – Creative Society",
+    "slug": "prism-creative-society",
+    "faculty_name": null,
+    "short_description": "Promotes creative expression across writing, design, and media.",
+    "description": "A cross-disciplinary hub for content, branding and campus campaigns. Members ideate and produce creative work for university initiatives.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "TEDx Shoolini University",
+    "slug": "tedx-shoolini-university",
+    "faculty_name": null,
+    "short_description": "Organises independently licensed TEDx talks on campus.",
+    "description": "Curates speakers, ideas and student teams to deliver high-quality TEDx events that inspire learning, leadership, and community impact.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1485841890310-6a055c88698a?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Genomage Club",
+    "slug": "genomage",
+    "faculty_name": "Dr. Saurabh Kulshrestha",
+    "short_description": "Biotech and genomics club nurturing scientific curiosity.",
+    "description": "Hosts talks, lab sessions and outreach to explore genetics and modern biotech. A community for students passionate about life sciences.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Animal Lovers Club",
+    "slug": "animal-lovers-club",
+    "faculty_name": null,
+    "short_description": "Spreads awareness and compassion for animals through drives and care.",
+    "description": "Organises adoption, care and awareness activities, fostering kindness and responsibility towards animals on and off campus.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Shoolini Creative Studio",
+    "slug": "shoolini-creative-studio",
+    "faculty_name": null,
+    "short_description": "Student studio for media, design, and storytelling projects.",
+    "description": "Enables students to produce videos, graphics, and social content for campus events and campaigns, building portfolio-ready work.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Shoolini Cuisine Club",
+    "slug": "shoolini-cuisine-club",
+    "faculty_name": "Dr. Richa Sharma",
+    "short_description": "Runs cooking workshops, food festivals, and culinary showcases.",
+    "description": "A community of food enthusiasts who experiment, learn and host tasting events. Members explore cuisines and culinary techniques together.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Bodh – Social Awareness Club",
+    "slug": "bodh-social-awareness-club",
+    "faculty_name": null,
+    "short_description": "Leads drives on social issues, inclusion, and community outreach.",
+    "description": "Conducts awareness campaigns and volunteer projects on wellbeing, equity and civic responsibilities to build a caring campus culture.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Mountain Rangers Club",
+    "slug": "mountain-rangers-club",
+    "faculty_name": null,
+    "short_description": "Trekking, outdoors and nature exploration around the Himalayas.",
+    "description": "Plans treks, day hikes and eco-excursions while promoting safety, fitness and environmental respect in the hills around campus.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1458442310124-dde6edb43d10?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "The Red Taboos",
+    "slug": "the-red-taboos",
+    "faculty_name": null,
+    "short_description": "Student group addressing health and social taboos with awareness.",
+    "description": "Runs sessions and campaigns on sensitive social themes to encourage informed, stigma-free conversations and community support.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1545242647-3761d2c6d8bb?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Loudspeakers Club",
+    "slug": "loudspeakers-club",
+    "faculty_name": "Mr. Tushar Raj",
+    "short_description": "Builds confidence in public speaking, anchoring and compering.",
+    "description": "Members host ceremonies and campus events while practicing speeches, emceeing, and stage presence in a supportive setting.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1503424886307-b090341d25d1?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Yoga & Wellness Club",
+    "slug": "yoga-and-wellness-club",
+    "faculty_name": null,
+    "short_description": "Promotes wellbeing through yoga, mindfulness, and healthy habits.",
+    "description": "Organises regular sessions and challenges on mindfulness, mobility and holistic routines to help students manage stress and thrive.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Adventure Club",
+    "slug": "adventure-club",
+    "faculty_name": null,
+    "short_description": "Outdoor adventure and experiential learning beyond classrooms.",
+    "description": "Curates adventure sports and offbeat experiences that build resilience, teamwork and leadership in natural settings.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Nature & Ecology Club",
+    "slug": "nature-and-ecology-club",
+    "faculty_name": null,
+    "short_description": "Environment protection, biodiversity awareness and green actions.",
+    "description": "Leads plantation drives, clean-ups and biodiversity walks, inspiring sustainable campus practices and nature appreciation.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Debate & Literary Society",
+    "slug": "debate-and-literary-society",
+    "faculty_name": null,
+    "short_description": "Debates, elocution, creative writing and literary meets.",
+    "description": "Sharpens articulation and critical thinking through debates, MUN-style forums and writing circles, nurturing confident communicators.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "Entrepreneurship Cell",
+    "slug": "entrepreneurship-cell",
+    "faculty_name": null,
+    "short_description": "Startup ideation, mentorship and campus innovation challenges.",
+    "description": "A launchpad for founders—workshops, pitch sessions and networking with mentors to turn ideas into ventures.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "NSS Unit",
+    "slug": "nss-unit",
+    "faculty_name": null,
+    "short_description": "National Service Scheme activities for community development.",
+    "description": "Coordinates drives in education, health, and environment, encouraging students to serve with empathy and civic responsibility.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  },
+  {
+    "name": "NCC Wing",
+    "slug": "ncc-wing",
+    "faculty_name": null,
+    "short_description": "National Cadet Corps training for discipline and leadership.",
+    "description": "Offers cadet training, camps and drills, shaping discipline, teamwork and a strong sense of service among students.",
+    "logo_image": null,
+    "cover_image": "https://images.unsplash.com/photo-1520975922219-b0aa2c4cfb3e?auto=format&fit=crop&w=800&q=60",
+    "is_active": true
+  }
+]

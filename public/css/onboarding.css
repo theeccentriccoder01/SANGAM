@@ -1,0 +1,51 @@
+/* Base */
+:root { color-scheme: light; }
+html, body { max-width: 100vw; overflow-x: hidden; }
+body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+/* Container */
+#onboarding-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 2.5rem 2rem;
+}
+
+/* Step panels */
+.step-panel {
+  transition: opacity .3s ease-in-out, transform .3s ease-in-out;
+}
+.step-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.step-visible {
+  opacity: 1;
+  transform: translateY(0);
+  position: static;
+  visibility: visible;
+}
+
+/* File input */
+#profilePicInput { display: none; }
+
+/* Height fix at smaller screens */
+@media (max-width: 900px) {
+  #onboarding-container { padding: 1.5rem; max-width: 100vw; }
+  .h-\[550px\] { height: auto !important; min-height: 420px; }
+}
+@media (max-width: 600px) {
+  #onboarding-container { padding: .5rem; border-radius: 1rem; }
+  .h-\[550px\] { height: auto !important; min-height: 320px; }
+  .w-24, .w-20, .w-48 { width: 80px !important; min-width: 60px !important; }
+  .h-24, .h-20, .h-48 { height: 80px !important; min-height: 60px !important; }
+  .grid-cols-2 { grid-template-columns: 1fr !important; }
+}
+
+/* Small helpers for errors */
+.input-error { border-color: rgb(244 63 94) !important; /* rose-500 */ }
+.hidden { display: none; }

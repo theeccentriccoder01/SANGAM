@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoolini University Clubs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* --- Brand palette imported from placem.html --- */
+    :root{
+      --brand:#e31e24;
+      --brand-dark:#b7181d;
+      --brand-deep:#7e1013;
+      --brand-soft:#fff3f3;
+      --accent:#4e9aff;
+    }
+
+    * { 
+      margin:0; 
+      padding:0; 
+      box-sizing:border-box; 
+      font-family:'Poppins',sans-serif;
+      -webkit-font-smoothing: subpixel-antialiased;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: optimizeLegibility;
+    }
+    
+    /* 3D Transform elements get crisp edges and proper 3D setup */
+    .club-image-wrapper, .info-card, .member-avatar, .gallery-view-more {
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transition: transform 0.1s ease-out;
+    }
+    
+    /* Glow effect for enhanced 3D feel */
+    .info-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(
+        600px circle at var(--x, 50%) var(--y, 50%),
+        rgba(78, 154, 255, 0.1),
+        transparent 40%
+      );
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    
+    .info-card:hover::after {
+      opacity: 1;
+    }
+    body {
+      background:linear-gradient(135deg,#f8f9fc 0%, #eef3ff 42%, #ffecec 100%);
+      display:flex; justify-content:center; align-items:flex-start; min-height:100vh;
+      overflow:hidden;
+    }
+    .container { display:grid; grid-template-columns:100px 1fr 300px; width:1200px; min-height:860px; border-radius:28px; background:#fff; overflow:hidden; box-shadow:0 12px 36px rgba(0,0,0,0.10); height:100vh;}
+    .sidebar{
+      /* removed old #232323 block */
+      background:
+        linear-gradient(180deg, rgba(227,30,36,0.95) 0%, rgba(183,24,29,0.96) 55%, rgba(126,16,19,0.98) 100%),
+        radial-gradient(120% 80% at 50% -20%, rgba(255,255,255,0.16) 0%, transparent 70%);
+      display:flex;flex-direction:column;align-items:center;
+      padding:18px 0 10px;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .sidebar::after{
+      content:"";position:absolute;right:-1px;top:0;bottom:0;width:1px;
+      background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(255,255,255,.25), rgba(0,0,0,.06));
+    }
+
+    /* Crest (optional decorative badge) */
+    .su-crest{
+      width:64px;height:64px;border-radius:16px;
+      background:linear-gradient(180deg,#fff 0%, #ffe8e8 100%);
+      display:grid;place-items:center;
+      box-shadow:0 8px 20px rgba(0,0,0,.15), inset 0 0 0 2px rgba(227,30,36,.15);
+      font-weight:800;font-size:26px;color:var(--brand);margin-bottom:0;
+    }
+
+    /* Shoolini branding (ported from placem) */
+    .su-tag{
+      margin-top:8px;
+      font-size:11.5px;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      color:#fff;
+      opacity:.9;
+      font-weight:600;
+      text-align:center;
+    }
+    .su-divider{
+      width:68%;
+      height:1px;
+      margin:14px 0 12px;
+      background:linear-gradient(90deg,transparent, rgba(255,255,255,.45), transparent);
+    }
+
+    .sidebar-content {width:100%; display:flex; flex-direction:column; align-items:center;}
+    .search-icon {
+      /* was 42 then overridden to 54 — standardize */
+      margin:6px 0 12px;
+      width:42px;
+      height:42px;
+      font-size:21px; /* keep icon sizing comparable */
+      display:flex; align-items:center; justify-content:center; cursor:pointer; background:#191b1e; border-radius:8px; color:#fff; border:none; transition:background 0.18s;
+    }
+    .search-icon:hover, .search-icon.active { background:#fff;color:var(--brand);border-color:#fff;}
+    .search-bar {
+      /* remove extra large spacing */
+      width:84%;
+      margin:0 0 12px 0;
+      display:none;
+    }
+    .search-bar.active {display:block; }
+    .search-bar input { width:100%; padding:7px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.9); color:#222; font-size:14px; outline:none; }
+    .filter-column {
+      /* was gap:13px; margin-bottom:30px; align with placem */
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:40px 0 16px; /* was 6px 0 16px */
+      width:100%;
+      align-items:center;
+    }
+    .filter-btn {
+      /* revert from 54px to baseline 40px */
+      width:40px;
+      height:40px;
+      font-size:21px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:9px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:all .18s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background:#fff;
+      color:var(--brand);
+      border-color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 6px 14px rgba(0,0,0,.18);
+    }
+    .sidebar-icons {margin-top:55px; display:flex; flex-direction:column; gap:17px;}
+    .sidebar-icons span {
+      /* revert from 54px to baseline 42px & font-size 18 like placem */
+      width:42px;
+      height:42px;
+      font-size:18px;
+      color:#fff; font-size:22px; cursor:pointer;
+    }
+    .main {
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      position:relative;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(78,154,255,0.08) 0%, transparent 60%),
+        radial-gradient(circle at 82% 70%, rgba(227,30,36,0.09) 0%, transparent 65%);
+      overflow:hidden; /* no scroll in main on desktop */
+    }
+    .main:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(60deg,rgba(255,255,255,0.25) 0.5px,transparent 0),
+        linear-gradient(0deg,rgba(255,255,255,0.3) 0.5px,transparent 0);
+      background-size:38px 38px;
+      opacity:.35;
+      pointer-events:none;
+    }
+    .club-details-wrapper { display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+    .club-info { max-width:430px; flex:1 1 230px; min-width:220px;}
+    .club-info h2 { font-size:26px; font-weight:700; }
+    .club-info h4 { color:#3a67ae; font-weight:500; margin:7px 0 0 0; }
+    .club-info p { color:#555; margin-top:14px; font-size:15.2px; line-height:1.6;}
+    .club-image-ring{
+      position:absolute;
+      top:50%;left:50%;
+      width:230px;height:230px;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%),
+        conic-gradient(from 0deg,var(--accent),var(--brand),var(--accent));
+      animation: ringPulse 6s ease-in-out infinite;
+      display:flex;align-items:center;justify-content:center;
+      padding:14px; /* ring thickness */
+      filter:drop-shadow(0 6px 18px rgba(0,0,0,.18));
+      z-index:1;
+      transition: filter 0.3s ease, transform 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 
+        0 8px 32px rgba(78, 154, 255, 0.15),
+        0 4px 16px rgba(227, 30, 36, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      mix-blend-mode: normal;
+      isolation: isolate;
+    }
+    .club-image-wrapper:hover .club-image-ring {
+      filter: drop-shadow(0 15px 35px rgba(78,154,255,.3)) drop-shadow(0 8px 25px rgba(227,30,36,.2));
+      box-shadow: 
+        0 20px 40px rgba(78, 154, 255, 0.25),
+        0 10px 25px rgba(227, 30, 36, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(78, 154, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    /* Add visible center image styling */
+    .ring-center{
+      position:absolute;
+      top:50%;left:50%;
+      width:160px;height:160px;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      border:8px solid #4e9aff;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      box-shadow:0 8px 22px rgba(30,55,90,.18);
+      z-index:2;
+      transition: all 0.3s ease;
+    }
+    .club-image-wrapper:hover .ring-center {
+      box-shadow: 
+        0 15px 35px rgba(30,55,90,.25),
+        0 0 20px rgba(78, 154, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border-color: rgba(78, 154, 255, 0.8);
+    }
+    @keyframes spinRing{
+      to{transform:translate(-50%,-50%) rotate(360deg);}
+    }
+    @keyframes ringPulse{
+      0%,100%{filter:drop-shadow(0 6px 18px rgba(0,0,0,.18));}
+      50%{filter:drop-shadow(0 10px 26px rgba(0,0,0,.22));}
+    }
+
+    /* Inner solid mask so ring shows as border */
+    .club-image-ring:before{
+      content:"";
+      position:absolute;
+      inset:8px;
+      background:linear-gradient(175deg,#ffffff 0%, #f2f6ff 100%);
+      border-radius:50%;
+      z-index:0;
+    }
+
+    .club-image-wrapper{
+      /* increase wrapper to accommodate ring */
+      width:260px;height:260px;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: visible;
+    }
+    .club-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: linear-gradient(135deg, 
+        rgba(78, 154, 255, 0.08) 0%,
+        rgba(227, 30, 36, 0.06) 50%,
+        rgba(78, 154, 255, 0.08) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .club-image-wrapper:hover::before {
+      opacity: 1;
+    }
+
+    /* Lift current image above ring bg */
+    .club-image{
+      position:relative;
+      z-index:2;
+      box-shadow:0 8px 22px rgba(30,55,90,.18);
+    }
+
+    /* Orbit avatars appear above ring */
+    .members-orbit{z-index:3;}
+
+    /* Optional subtle glow on hover */
+    .club-image:hover{
+      box-shadow:0 0 0 4px rgba(78,154,255,.25),0 10px 28px rgba(30,55,90,.25);
+      transition:box-shadow .35s;
+    }
+    .club-image-wrapper { 
+      position:relative; 
+      width:260px; 
+      height:260px; 
+      min-width:190px; 
+      min-height:190px; 
+      transform-style: preserve-3d; 
+      perspective: 1000px; 
+      transition: transform 0.1s ease-out; 
+      transform-origin: center center;
+    }
+    .club-image { width:160px; height:160px; border-radius:50%; border:8px solid #4e9aff; background-size:cover; background-position:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2;}
+    .members-orbit { position:absolute; width:260px; height:260px; top:0; left:0; pointer-events:none; z-index:3;}
+    .member-avatar { 
+      width:36px; 
+      height:36px; 
+      border-radius:50%; 
+      border:2px solid #fff; 
+      object-fit:cover; 
+      position:absolute; 
+      box-shadow:0 3px 10px rgba(0,0,0,0.15); 
+      background:#fff; 
+      transition:transform 0.3s, box-shadow 0.3s; 
+      pointer-events:auto;
+      transform-style: preserve-3d;
+    }
+    .member-avatar:hover { transform:scale(1.2); z-index:10; box-shadow:0 0 18px var(--accent); }
+    
+    /* Smooth 3D hover effects */
+    .club-image-wrapper:hover {
+      transform: perspective(1000px);
+    }
+    .club-image-wrapper.tilt-active {
+      transition: transform 0.1s ease-out;
+    }
+    .cards-section { margin-top: 55px; display: flex; gap: 32px; flex-wrap:wrap; }
+    .info-card { 
+      flex:1 1 230px; 
+      min-width:240px; 
+      max-width:350px; 
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.9)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius:20px; 
+      box-shadow: 
+        0 8px 32px rgba(78, 154, 255, 0.12),
+        0 4px 16px rgba(227, 30, 36, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      padding: 28px 27px 22px 27px; 
+      display:flex; 
+      flex-direction:column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s ease-out;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transform-origin: center center;
+    }
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(78, 154, 255, 0.03) 0%,
+        rgba(227, 30, 36, 0.02) 50%,
+        rgba(78, 154, 255, 0.03) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .info-card:hover {
+      transform: perspective(1000px);
+    }
+    .info-card:hover::before {
+      opacity: 1;
+    }
+    
+    /* Add 3D tilt effect based on mouse position */
+    .info-card.tilt-active {
+      transition: transform 0.1s ease-out;
+    }
+    .info-card .title { 
+      font-size: 17px; 
+      font-weight:700; 
+      margin-bottom:15px; 
+      color: #1a2332; 
+      letter-spacing:.2px;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 2;
+    }
+    .info-card .desc { 
+      font-size:15.1px; 
+      color:#2a3441; 
+      font-style:italic;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+    .info-card .event-list { list-style:none; margin:0; padding:0; position: relative; z-index: 2;}
+    .info-card .event-list li { 
+      margin-bottom:7px; 
+      padding-left:23px; 
+      position:relative; 
+      font-size:15.2px; 
+      color:#2a3441;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+    .info-card .event-list li:before { 
+      content:''; 
+      display:inline-block; 
+      width:17px; 
+      height:17px; 
+      border-radius:50%; 
+      background: linear-gradient(135deg, rgba(78, 154, 255, 0.8), rgba(78, 154, 255, 0.6)); 
+      border:2px solid rgba(255, 255, 255, 0.9); 
+      position:absolute; 
+      left:0; 
+      top:1.5px;
+      box-shadow: 0 2px 4px rgba(78, 154, 255, 0.3);
+    }
+    .info-card .event-list li:after { 
+      content:'✔'; 
+      position:absolute; 
+      left:4.5px; 
+      top:0.5px; 
+      font-size:13px; 
+      color:#fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .right-panel{
+      background:linear-gradient(180deg,#f5f7fc 0%, #eef2f9 100%);
+      border-left:1px solid #dde6f5;
+      padding:18px 14px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    .rp-header{
+      font-size:15px;
+      font-weight:700;
+      letter-spacing:.5px;
+      color:#25324b;
+      text-transform:uppercase;
+    }
+    .rp-search-hint{
+      font-size:12.2px;
+      color:#5a6b84;
+      margin-top:-4px;
+    }
+    .rp-divider{
+      height:1px;
+      background:linear-gradient(90deg,transparent,#d9e3f3 20%,#d9e3f3 80%,transparent);
+      margin:2px 0 4px;
+    }
+    .rp-list{
+      overflow-y:auto;
+      padding-right:4px;
+      display:flex;
+      flex-direction:column;
+      scrollbar-width:thin;
+      scrollbar-color:#c4d3e9 transparent;
+    }
+    .rp-list::-webkit-scrollbar{width:8px;}
+    .rp-list::-webkit-scrollbar-track{background:transparent;}
+    .rp-list::-webkit-scrollbar-thumb{
+      background:#c9d7ea;
+      border-radius:20px;
+      border:2px solid transparent;
+      background-clip:content-box;
+    }
+    .rp-list::-webkit-scrollbar-thumb:hover{background:#b5c7e0;}
+
+    .club-item{
+      border:1px solid transparent;
+      background:#ffffff;
+      padding:12px 12px 11px;
+      border-radius:14px;
+      margin:0 0 14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      box-shadow:0 3px 8px rgba(30,55,90,0.06);
+      transition:background .18s, transform .18s, box-shadow .22s, border-color .22s;
+    }
+    .club-item:hover{
+      background:#f0f6ff;
+      transform:translateY(-3px);
+      box-shadow:0 10px 22px rgba(40,70,120,0.15);
+    }
+    .club-item.active{
+      background:#e3eeff;
+      border-color:#b9d4ff;
+      box-shadow:0 10px 24px rgba(40,70,120,0.18);
+    }
+    .club-thumb{
+      width:50px;height:50px;
+      border-radius:12px;
+      background:#f2f6fd;
+      border:1px solid #d7e3f5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      color:#2d4263;
+      flex-shrink:0;
+    }
+    .club-details h5{
+      font-size:14.6px;
+      font-weight:600;
+      color:#23324b;
+      line-height:1.15;
+      margin-bottom:2px;
+    }
+    .club-details small{
+      font-size:12.2px;
+      color:#5d6c82;
+    }
+    .club-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;}
+    .join-btn{
+      position:relative;
+      border:1px solid var(--accent);
+      background:linear-gradient(180deg,#ffffff 0%, #eef5ff 100%);
+      color:#1557b5;
+      font-size:13.8px;
+      font-weight:600;
+      padding:9px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      letter-spacing:.3px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:background .22s, box-shadow .22s, transform .18s, border-color .22s;
+    }
+    .join-btn:hover{background:#fff;color:#124c9f;box-shadow:0 6px 18px rgba(60,95,155,.18);transform:translateY(-2px);}
+    .join-btn:active{transform:translateY(0);}
+    .join-btn.joined{
+      background:linear-gradient(180deg,#e3ffe9 0%, #d2f7dc 100%);
+      border-color:#33b15d;
+      color:#187a3d;
+      box-shadow:0 6px 18px rgba(40,150,85,.25);
+    }
+    .join-btn.joined:after{
+      content:"";
+      position:absolute;
+      inset:-4px;
+      border-radius:14px;
+      background:radial-gradient(circle at 50% 50%, rgba(70,205,120,.45), transparent 70%);
+      animation:pulse 1.2s ease-out 1;
+      pointer-events:none;
+    }
+    /* Share button & join count badge */
+    .share-btn{
+      border:1px solid #c9d7ea;
+      background:linear-gradient(180deg,#ffffff 0%, #f5f9ff 100%);
+      color:#2d4b73;
+      font-size:13px;
+      font-weight:600;
+      padding:9px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      display:inline-flex;align-items:center;gap:6px;
+      transition:background .22s, box-shadow .22s, transform .18s, border-color .22s;
+    }
+    .share-btn:hover{background:#fff;box-shadow:0 6px 18px rgba(60,95,155,.15);transform:translateY(-2px);}
+    .join-count-badge{
+      display:inline-flex;align-items:center;gap:6px;
+      background:#f1f5ff;
+      color:#37517e;
+      border:1px solid #d7e3f5;
+      padding:8px 12px;
+      border-radius:12px;
+      font-size:12.8px;
+      font-weight:600;
+    }
+
+    /* Mini toast */
+    #clubToast{
+      position:fixed;right:16px;bottom:16px;z-index:99999;
+      background:rgba(0,0,0,.85);color:#fff;padding:8px 12px;border-radius:8px;
+      font-size:13.5px;opacity:0;transition:opacity .25s; pointer-events:none;
+      box-shadow:0 6px 16px rgba(0,0,0,.25);
+    }
+    @keyframes pulse{
+      0%{opacity:.85;transform:scale(.55);}
+      60%{opacity:.15;transform:scale(1.35);}
+      100%{opacity:0;transform:scale(1.55);}
+    }
+
+    /* --- Responsive Styles --- */
+    @media (max-width:1200px){
+      .container{width:100vw;}
+      .right-panel{padding:16px 12px 12px;}
+      .club-item{margin-bottom:12px;}
+    }
+    @media (max-width:900px){
+      .container { grid-template-columns: 70px 1fr; min-width: 320px; }
+      .right-panel { display:none; }
+      .sidebar{
+        background:
+          linear-gradient(135deg, rgba(227,30,36,0.96) 0%, rgba(126,16,19,0.98) 100%);
+        padding:10px 6px;
+      }
+      .su-crest{width:48px;height:48px;border-radius:14px;font-size:22px;margin:0 6px 0 6px;}
+      .filter-btn,.search-icon{width:38px;height:38px;}
+    }
+    @media (max-width:700px){
+      .container { display:block; width:100vw; min-width:0; }
+      .sidebar {
+        flex-direction:row;
+        width:100vw;
+        height:auto;
+        padding:0;
+        border-radius:0 0 18px 18px;
+        justify-content:flex-start;
+      }
+      .sidebar-content {
+        flex-direction:row;
+        align-items:center;
+        width:auto;
+        gap:0;
+      }
+      .search-icon, .search-bar { margin:10px 8px 10px 8px; }
+      .filter-column {
+        flex-direction:row !important;
+        gap:11px;
+        margin:0 0 0 10px;
+        align-items:center;
+      }
+      .sidebar-icons { flex-direction:row; gap:14px; margin:0 0 0 14px; }
+      .main { padding:24px 6vw 24px 6vw;}
+      .club-details-wrapper { flex-direction:column; align-items:flex-start; gap:22px; }
+      .club-image-wrapper { width:200px; height:200px; min-width:140px; min-height:140px;}
+      .club-image { width:110px; height:110px; border-width:5px;}
+      .members-orbit { width:200px; height:200px;}
+      .cards-section { flex-direction:column; gap:20px; margin-top:30px;}
+      .info-card { min-width:0; max-width:100%; }
+    }
+    @media (max-width:460px){
+      .main { padding:12px 2vw; }
+      .club-info h2 { font-size:20px;}
+      .club-info h4 { font-size:13.5px;}
+      .club-info p { font-size:13px;}
+      .club-details-wrapper { gap:12px; }
+      .cards-section { gap:10px; }
+      .sidebar { min-width:0; }
+      .sidebar-icons span, .filter-btn, .search-icon { font-size:17px; width:30px; height:30px;}
+    }
+
+    /* === Enlarged sidebar icon sizing (desktop) === */
+    .search-icon{
+      width:42px;
+      height:42px;
+      font-size:21px;
+    }
+    .filter-btn{
+      width:40px;
+      height:40px;
+      font-size:21px;
+    }
+    .sidebar-icons span{
+      width:42px;
+      height:42px;
+      font-size:18px;
+    }
+
+    /* --- Gallery Styles --- */
+    .thumb-grid{margin-top:4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;}
+    .thumb-grid .thumb{position:relative;width:100%;padding-top:72%;border-radius:12px;overflow:hidden;background:#e6eff7;border:1px solid #d4e2f2;cursor:pointer;box-shadow:0 4px 10px rgba(30,55,90,.08);transition:transform .18s, box-shadow .22s;}
+    .thumb-grid .thumb:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(30,55,90,.25);}
+    .thumb-grid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .thumb-grid .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35));opacity:0;transition:opacity .25s;}
+    .thumb-grid .thumb:hover:after{opacity:1;}
+    .gallery-card .title{display:flex;align-items:center;gap:6px;}
+    .gallery-card .title:before{content:"🖼️";}
+    .gallery-card .gallery-content{position:relative; z-index: 2;}
+    .gallery-card .gallery-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:15px;
+      position: relative;
+      z-index: 2;
+    }
+    .gallery-card {
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.9)
+      );
+    }
+    .gallery-card::before {
+      background: linear-gradient(135deg, 
+        rgba(78, 154, 255, 0.04) 0%,
+        rgba(227, 30, 36, 0.03) 50%,
+        rgba(78, 154, 255, 0.04) 100%
+      );
+    }
+    .gallery-view-more{
+      padding:8px 14px;
+      background: linear-gradient(135deg, 
+        rgb(255, 255, 255),
+        rgb(240, 246, 255)
+      );
+      border:1px solid rgba(78, 154, 255, 0.8);
+      border-radius:10px;
+      color:#2d4b73;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all .3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      letter-spacing:.3px;
+      box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .gallery-view-more:hover{
+      background: linear-gradient(135deg, 
+        rgb(255, 255, 255),
+        rgb(235, 242, 255)
+      );
+      border-color: rgba(78, 154, 255, 1);
+      color:#1557b5;
+      transform:translateY(-2px);
+      box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .gallery-view-more:active{transform:translateY(0);}
+    .gallery-view-more svg{
+      width:13px;
+      height:13px;
+      transition:transform .22s;
+    }
+    .gallery-view-more:hover svg{transform:translateX(2px);}
+
+    /* Lock layout height & prevent body scroll (desktop) */
+    body{
+      overflow:hidden;
+    }
+    .container{
+      height:100vh;
+      overflow:hidden;
+    }
+    .main{
+      overflow:hidden; /* no scroll in main on desktop */
+    }
+    .right-panel{
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    /* On mobile (right panel hidden), allow main to scroll */
+    @media (max-width:900px){
+      .main{overflow:auto;}
+    }
+
+    .sidebar-content{
+      position:relative;
+      flex:1;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .sidebar-content .filter-column{
+      /* moved slightly upward */
+      top:50%; /* was 55% */
+    }
+
+    .sidebar-content #search-btn,
+    .sidebar-content #search-bar{
+      position:relative;
+      z-index:2;
+    }
+
+    @media (max-width:900px){
+      .sidebar-content{
+        position:static;
+      }
+      .sidebar-content .filter-column{
+        position:relative;
+        top:auto;
+        left:auto;
+        transform:none;
+        margin:6px 0 16px;
+      }
+    }
+
+    /* Slow orbit for member avatars (paused until hover/focus) */
+    .members-orbit{
+      animation:orbitSpin 80s linear infinite paused;
+      transform-origin:50% 50%;
+    }
+
+    /* NEW: keep avatar image upright by counter-rotating inner img */
+    .member-avatar{
+      /* ...existing size, border, position, etc... */
+      overflow:hidden; /* ensure image stays clipped during counter rotation */
+    }
+    .member-avatar img{
+      width:100%;height:100%;object-fit:cover;border-radius:50%;
+      animation:counterSpin 80s linear infinite paused;
+      display:block;
+    }
+
+    .club-image-wrapper:hover .members-orbit,
+    .club-image-wrapper:focus-within .members-orbit{
+      animation-play-state:running;
+    }
+    .club-image-wrapper:hover .member-avatar img,
+    .club-image-wrapper:focus-within .member-avatar img{
+      animation-play-state:running;
+    }
+
+    @keyframes orbitSpin{ to{transform:rotate(360deg);} }
+    /* Opposite direction to neutralize perceived rotation of image */
+    @keyframes counterSpin{ to{transform:rotate(-360deg);} }
+
+    /* Hover scale still applies on outer wrapper */
+    .member-avatar:hover{ transform:scale(1.2); z-index:10; box-shadow:0 0 18px var(--accent); }
+
+    /* --- Celebration burst layer (moved from club.html) --- */
+    .club-celebrate{
+      position:absolute;
+      inset:-6px; /* allow slight spill */
+      pointer-events:none;
+      overflow:visible; /* was hidden: let bursts travel */
+      z-index:6;
+    }
+
+    /* Reset old .club-burst animation & redefine */
+    .club-burst{
+      position:absolute;
+      top:105%;               /* start just below ring wrapper */
+      left:50%;
+      transform:translate(-50%,0) scale(.4);
+      font-size:20px;
+      opacity:0;
+      animation:burstUp 2s ease-out forwards;
+      filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));
+      will-change:transform,opacity;
+    }
+
+    @keyframes burstUp{
+      0%   {opacity:0; transform:translate(-50%,0) scale(.45) rotate(0deg);}
+      12%  {opacity:1;}
+      65%  {opacity:1;}
+      100% {opacity:0; transform:translate(calc(-50% + var(--driftX)), -185%) scale(1) rotate(420deg);}
+    }
+
+    /* Reduced motion respect */
+    @media (prefers-reduced-motion:reduce){
+      .club-burst{animation:none;display:none;}
+    }
+
+    /* NEW: Global celebration layer (viewport) */
+    #club-burst-root{
+      position:fixed;
+      top:0;left:0;
+      width:100vw;
+      height:100vh;
+      pointer-events:none;
+      overflow:visible;
+      z-index:999;
+    }
+
+    /* Reworked burst: pure translate with CSS vars, no center (-50%) offsets */
+    .global-burst{
+      position:absolute;
+      left:0; top:0;
+      transform:translate(var(--x0), var(--y0)) scale(var(--s));
+      opacity:0;
+      animation:burstTravel var(--dur,12s) cubic-bezier(.30,.72,.25,1) forwards; /* was 8s */
+      font-size:clamp(16px, var(--fs,24px), 46px);
+      filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));
+      will-change:transform,opacity;
+    }
+    @keyframes burstTravel{
+      0%   {opacity:0;  transform:translate(var(--x0), var(--y0)) scale(var(--s)) rotate(0deg);}
+      15%  {opacity:1;}
+      96%  {opacity:1;}
+      100% {opacity:0;  transform:translate(calc(var(--x0) + var(--dx)), calc(var(--y0) - var(--rise))) scale(var(--s2)) rotate(720deg);}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .global-burst{animation:none;display:none;}
+    }
+
+    /* (leave local .club-celebrate hidden) */
+    /* ...existing code... */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="su-crest">S</div>
+      <div class="su-tag">Shoolini Univ.</div>
+      <div class="su-divider"></div>
+      <div class="sidebar-content">
+        <button id="search-btn" class="search-icon" title="Search">
+          <svg height="23" viewBox="0 0 24 24" width="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <div class="search-bar" id="search-bar">
+          <input id="club-search" type="text" placeholder="Search clubs..." autocomplete="off">
+        </div>
+        <div class="filter-column" id="filter-column">
+          <!-- Filter buttons will appear here -->
+        </div>
+      </div>
+      
+    </div>
+    <div class="main">
+      <div class="club-details-wrapper">
+        <div class="club-info">
+          <h2 id="current-title">Raag Rang – Music Club</h2>
+          <h4 id="current-coordinator">Faculty Coordinator: Dr. Meenakshi Vashishta</h4>
+          <p id="current-desc">
+            Raag Rang helps people create a deeper bond with themselves and everyone around them. The club organises workshops, jam sessions and musical events for music lovers.
+          </p>
+          <div class="club-actions">
+            <button id="join-btn" type="button" class="join-btn">Join Club</button>
+            <span id="join-count" class="join-count-badge" aria-live="polite" aria-atomic="true" title="Local membership count">0 members joined</span>
+            <button id="share-btn" type="button" class="share-btn" title="Copy share link" aria-label="Copy share link">🔗 Share</button>
+          </div>
+        </div>
+        <div class="club-image-wrapper">
+          <div class="club-image-ring">
+            <div class="ring-center" id="ring-center"></div>
+          </div>
+          <div class="members-orbit" id="members-orbit"></div>
+          <div id="club-celebrate" class="club-celebrate"></div> <!-- celebration layer -->
+        </div>
+      </div>
+      <!-- Cards section (Who We Are / Events) -->
+      <div class="cards-section" id="cards-section"></div>
+    </div>
+
+    <!-- Old: <div class="right-panel" id="club-list"></div> -->
+    <div class="right-panel">
+      <div class="rp-header">Clubs</div>
+      <div class="rp-search-hint">Browse & filter student clubs</div>
+      <div class="rp-divider"></div>
+      <div class="rp-list" id="club-list"></div>
+    </div>
+  </div>
+  <!-- NEW global burst root -->
+  <div id="club-burst-root"></div>
+  <div id="clubToast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    // --- Filter definitions ---
+    const filters = [
+      {key:"all", icon:"🔎", label:"All"},
+      {key:"music", icon:"🎵", label:"Music"},
+      {key:"art", icon:"🎨", label:"Art"},
+      {key:"coding", icon:"💻", label:"Coding"},
+      {key:"public", icon:"🎤", label:"Public Speaking"},
+      {key:"food", icon:"🍳", label:"Cuisine"},
+      {key:"science", icon:"🧬", label:"Science"},
+    ];
+    // --- Club Data ---
+    const clubs = [
+      {
+        key: "raagrang",
+        type: ["music"],
+        emoji: "🎵",
+        name: "Raag Rang – Music Club",
+        faculty: "Faculty Coordinator: Dr. Meenakshi Vashishta",
+        img: "https://shooliniuniversity.com/blog/wp-content/uploads/2023/07/shoolini-clubs.jpg",
+        images:[
+          "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "Raag Rang helps people create a deeper bond with themselves and everyone around them. The club organises workshops, jam sessions and musical events for music lovers.",
+        who: "Raag Rang helps people create a deeper bond with themselves and everyone around them. We connect hearts with music and provide a platform for budding musicians.",
+        events: [
+          "Independence Day celebrations",
+          "Teaching music at nearby schools",
+          "Live Music by Pranshu Arora",
+          "Tansen ki Khoj"
+        ]
+      },
+      {
+        key: "satrangi",
+        type:["art"],
+        emoji: "🎨",
+        name: "Satrangi Strokes – Art Club",
+        faculty: "Faculty Coordinator: Dr. Priyanka Aggarwal",
+        img: "https://shooliniuniversity.com/blog/wp-content/uploads/2023/07/ART-AND-CULTURE-CLUB-2.jpg",
+        images:[
+          "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1498079022511-d15614cb1c02?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1508182311256-e3f9f22478fa?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "Satrangi Strokes is the artistic face of Shoolini University, encouraging creative expression through art, craft, murals and campus beautification.",
+        who: "Encourages imaginative and innovative design, managing the campus’s vibrant artistic expressions.",
+        events: [
+          "KALA Art Competition",
+          "Awareness campaigns",
+          "Pink October celebration",
+          "Campus murals"
+        ]
+      },
+      {
+        key: "loudspeaker",
+        type:["public"],
+        emoji: "🎤",
+        name: "Loudspeakers Club",
+        faculty: "Faculty Coordinator: Mr. Tushar Raj",
+        img: "https://shooliniuniversity.com/blog/wp-content/uploads/2023/07/LOUND-SPEAKERS-CLUB-1.jpg",
+        images:[
+          "https://images.unsplash.com/photo-1503424886307-b090341d25d1?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1515169067865-5387a57e3cfe?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "Loudspeakers Club builds confidence through public speaking, anchoring and compering for university events and fests.",
+        who: "Builds public speaking skills and anchors major campus events. Founded in 2021.",
+        events: [
+          "Hosting Alumni Meet",
+          "Convocation events",
+          "Save Soil programme",
+          "Independence Day events"
+        ]
+      },
+      {
+        key: "cuisine",
+        type:["food"],
+        emoji: "🍳",
+        name: "Cuisine Club",
+        faculty: "Faculty Coordinator: Dr. Richa Sharma",
+        img: "https://shooliniuniversity.com/blog/wp-content/uploads/2023/07/CUISINE-CLUB.jpg",
+        images:[
+          "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1498579150354-977475b7ea0b?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1495195134817-aeb325a55b65?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "A dynamic group of foodies who organise cooking events, workshops, and fests on campus.",
+        who: "Indulge in culinary adventures and share love for food and skills.",
+        events: [
+          "Cooking workshops",
+          "Food festivals",
+          "Campus food fests",
+          "Collaborative food events"
+        ]
+      },
+      {
+        key: "genomage",
+        type:["science","coding"],
+        emoji: "🧬",
+        name: "Genomage Club",
+        faculty: "Faculty Coordinator: Dr. Saurabh Kulshrestha",
+        img: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+        images:[
+          "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1581092334707-22e8ee8d4b00?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "Genomage is the Biotechnology & Genomics club that fosters scientific curiosity, research and fun.",
+        who: "A platform for students passionate about genetics, genomics and biotechnology.",
+        events: [
+          "Gene Day celebration",
+          "CRISPR/Cas9 seminar",
+          "DNA extraction workshop",
+          "Lab visits"
+        ]
+      },
+      {
+        key: "coding",
+        type:["coding"],
+        emoji: "💻",
+        name: "CodeCraft Club",
+        faculty: "Faculty Coordinator: Prof. Amit Sharma",
+        img: "https://cdn-icons-png.flaticon.com/512/921/921594.png",
+        images:[
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=400&q=60",
+          "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&q=60"
+        ],
+        desc: "CodeCraft Club is for coders and developers who love to build, break, and solve software challenges.",
+        who: "A coding hub to foster logic, creativity, and problem-solving in programming and technology.",
+        events: [
+          "Hackathon",
+          "App Development Challenge",
+          "Weekly Coding Sessions",
+          "Algorithm Workshops"
+        ]
+      }
+    ];
+
+    /* === Dynamically append additional clubs from official list ===
+       Fill externalClubNames with the exact club names from:
+       https://shooliniuniversity.com/clubs-societies
+       Only names are added here to avoid copying protected descriptions.
+       After insertion you can manually enrich desc/who/events.
+    */
+    const externalClubNames = [
+      // Example entries (replace / extend with actual names from the page):
+      "Adventure Club",
+      "Yoga & Wellness Club",
+      "Photography Club",
+      "Nature & Ecology Club",
+      "Debate & Literary Society",
+      "Entrepreneurship Cell",
+      "NSS Unit",
+      "NCC Wing",
+      // ...add remaining exact names here...
+    ];
+
+    /* Add varied images for external clubs */
+    const externalImages = [
+      "https://images.unsplash.com/photo-1508766206392-8bd5cf550d1b?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1518972559570-0bde5a75c678?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1496302662116-35cc4f36df0f?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1529333168436-7a1b66e74f2a?auto=format&fit=crop&w=400&q=60",
+      "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=400&q=60"
+    ];
+
+    function toKey(name){
+      return name.toLowerCase()
+        .replace(/&/g,'and')
+        .replace(/[^a-z0-9]+/g,'-')
+        .replace(/^-+|-+$/g,'');
+    }
+
+    function addExternalClubs(names){
+      names.forEach((name,i)=>{
+        const key = toKey(name);
+        if(clubs.some(c=>c.key===key)) return;
+        const extImg = externalImages[i % externalImages.length];
+        clubs.push({
+          key,
+          type:["art"],
+          emoji:"⭐",
+          name,
+          faculty:"Faculty Coordinator: (Add Name)",
+          img: extImg,
+          images:[extImg],
+          desc:`${name} – description pending. Add official summary here.`,
+          who:`About ${name} – replace with authentic club mission.`,
+          events:["Event 1 (edit)","Event 2 (edit)","Event 3 (edit)"]
+        });
+      });
+    }
+
+    addExternalClubs(externalClubNames);
+
+    /* === NEW: Helpers to generate distinct member avatars & ensure gallery images === */
+    function seededRandom(seed){
+      let h=0;
+      for(let i=0;i<seed.length;i++) h=Math.imul(31,h)+seed.charCodeAt(i)|0;
+      return function(){
+        h = Math.imul(48271, h) % 0x7fffffff;
+        return (h & 0x7fffffff)/0x7fffffff;
+      };
+    }
+    function generateAvatarList(key,count){
+      const rnd = seededRandom(key);
+      const used = new Set();
+      const out = [];
+      while(out.length<count){
+        const gender = rnd()>0.5 ? 'men' : 'women';
+        // indices 1..90 (randomuser supports 0..99; keeping 1..90 safe)
+        let idx = Math.floor(rnd()*90)+1;
+        const sig = gender+idx;
+        if(used.has(sig)) continue;
+        used.add(sig);
+        out.push(`https://randomuser.me/api/portraits/${gender}/${idx}.jpg`);
+      }
+      return out;
+    }
+    const unsplashSeeds = [
+      'team','students','friends','college','campus','energy','group','people'
+    ];
+    function buildUnsplash(seed, i){
+      return `https://source.unsplash.com/seed/${encodeURIComponent(seed+'-'+i)}/400x400/?people,student`;
+    }
+    function ensureClubAssets(){
+      clubs.forEach((c, ci)=>{
+        // Ensure gallery has at least 3 images
+        if(!Array.isArray(c.images)) c.images=[];
+        if(c.images.length < 3){
+          for(let i=c.images.length;i<3;i++){
+            const seed = unsplashSeeds[(ci + i) % unsplashSeeds.length];
+              c.images.push(buildUnsplash(seed, i));
+          }
+        }
+        // Add distinct member avatars list (8) if absent
+        if(!Array.isArray(c.members) || c.members.length<6){
+          c.members = generateAvatarList(c.key, 8);
+        }
+      });
+    }
+    ensureClubAssets();
+    /* === END new helpers === */
+
+    // --- State ---
+    let selectedFilter = "all";
+    let searchTerm = "";
+    let selectedClubKey = clubs[0].key;
+
+    // --- Filter Buttons Render ---
+    function renderFilters() {
+      const col = document.getElementById('filter-column');
+      col.innerHTML = "";
+      // Restore persisted filter if available
+      try{
+        const sf = localStorage.getItem('club.selectedFilter');
+        if(sf){ selectedFilter = sf; }
+      }catch(_){ }
+      filters.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (selectedFilter===f.key?' active':'');
+        btn.innerHTML = f.icon;
+        btn.title = f.label;
+        btn.type = 'button';
+        btn.setAttribute('aria-label', f.label);
+        btn.setAttribute('aria-pressed', selectedFilter===f.key ? 'true' : 'false');
+        btn.onclick = ()=>{
+          selectedFilter = f.key;
+          try{ localStorage.setItem('club.selectedFilter', selectedFilter); }catch(_){ }
+          renderClubList();
+          // Re-render filter buttons to reflect aria-pressed state
+          renderFilters();
+        };
+        col.appendChild(btn);
+      });
+    }
+
+    // --- Club List on Sidebar ---
+    function renderClubList() {
+      const list = document.getElementById('club-list');
+      let filtered = clubs.filter(club => {
+        const typeMatch = (selectedFilter==="all") || (club.type && club.type.includes(selectedFilter));
+        const searchMatch = !searchTerm || club.name.toLowerCase().includes(searchTerm) || (club.desc && club.desc.toLowerCase().includes(searchTerm));
+        return typeMatch && searchMatch;
+      });
+      if(filtered.length===0){list.innerHTML='<div style="color:#666;padding:20px;">No clubs found.</div>'; return;}
+      list.innerHTML = '';
+      filtered.forEach(club=>{
+        const el = document.createElement('div');
+        el.className = 'club-item'+(club.key===selectedClubKey?' active':'');
+        el.setAttribute('data-key',club.key);
+        el.setAttribute('role','button');
+        el.setAttribute('tabindex','0');
+        el.setAttribute('aria-label', club.name);
+        el.setAttribute('aria-pressed', club.key===selectedClubKey ? 'true' : 'false');
+        el.innerHTML = `
+          <div class="club-thumb" style="background:#f5f8ff">${club.emoji}</div>
+          <div class="club-details"><h5>${club.name.split('–')[0]}</h5><small>${club.faculty.replace("Faculty Coordinator: ","")}</small></div>
+        `;
+        el.onclick = ()=>{
+          selectClub(club.key);
+        };
+        el.addEventListener('keydown', (ev)=>{
+          if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectClub(club.key); }
+        });
+        list.appendChild(el);
+      });
+    }
+
+    // --- Render Orbit Avatars ---
+    function renderOrbitAvatars(club){
+      const orbit = document.getElementById('members-orbit');
+      orbit.innerHTML = '';
+      const members = (club && club.members) ? club.members.slice(0,8) : [];
+      const fallback = [
+        "https://randomuser.me/api/portraits/women/1.jpg",
+        "https://randomuser.me/api/portraits/men/2.jpg",
+        "https://randomuser.me/api/portraits/women/3.jpg",
+        "https://randomuser.me/api/portraits/men/4.jpg"
+      ];
+      const imgs = members.length ? members : fallback;
+
+      const size = orbit.clientWidth || 260;
+      const avatar = 36;
+      const center = size / 2;
+
+      // New: start arc at 3 o'clock (right side, 0° in our system) and sweep upward
+      const ARC_START_DEG = 0;     // 3 o'clock
+      const ARC_SPAN_DEG  = 100;   // spread (adjust if desired)
+      const RADIUS_OFFSET = 14;
+      const radius = center - (avatar/2) - RADIUS_OFFSET;
+
+      const count = imgs.length;
+      imgs.forEach((src,i)=>{
+        const t = (count === 1) ? 0.5 : i / (count - 1);
+        let angleDeg = (ARC_START_DEG + t * ARC_SPAN_DEG) % 360;
+        const angle = angleDeg * Math.PI / 180;
+        const x = center + radius * Math.cos(angle) - avatar/2;
+        const y = center + radius * Math.sin(angle) - avatar/2;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'member-avatar';
+        wrap.style.left = x + 'px';
+        wrap.style.top  = y + 'px';
+        wrap.style.zIndex = Math.round(100 + 50 * Math.sin(angle));
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = "Member avatar";
+        img.loading = "lazy";
+
+        wrap.appendChild(img);
+        orbit.appendChild(wrap);
+      });
+    }
+
+    // --- Info Cards ---
+    function renderInfoCards(club) {
+      const cards = document.getElementById('cards-section');
+      const gallery = (club.images && club.images.length)
+        ? `<div class="info-card gallery-card">
+             <div class="gallery-header">
+               <div class="title">Gallery</div>
+               ${club.images.length > 6 ? 
+                 `<button class="gallery-view-more" onclick="viewMoreGallery('${club.key}')">
+                    View More
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                  </button>` : ''
+               }
+             </div>
+             <div class="gallery-content">
+               <div class="thumb-grid">
+                 ${club.images.slice(0,6).map(src=>`<div class="thumb"><img src="${src}" alt="Club image" loading="lazy"></div>`).join('')}
+               </div>
+             </div>
+           </div>`
+        : '';
+      cards.innerHTML = `
+        <div class="info-card">
+          <div class="title">Who We Are</div>
+          <div class="desc">${club.who}</div>
+        </div>
+        <div class="info-card">
+          <div class="title">Events</div>
+          <ul class="event-list">
+            ${club.events.map(ev=>`<li>${ev}</li>`).join('')}
+          </ul>
+        </div>
+        ${gallery}
+      `;
+    }
+
+    // --- Club Switch Logic ---
+    function selectClub(key) {
+      const club = clubs.find(c=>c.key===key) || clubs[0];
+      selectedClubKey = club.key;
+      document.getElementById('current-title').textContent = club.name;
+      document.getElementById('current-coordinator').textContent = club.faculty;
+      document.getElementById('current-desc').textContent = club.desc;
+      const ringCenter = document.getElementById('ring-center');
+      if(ringCenter){
+        const innerSrc = (club.images && club.images.length ? club.images[0] : club.img);
+        ringCenter.style.backgroundImage = `url('${innerSrc}')`;
+      }
+      renderClubList();
+      renderInfoCards(club);
+      renderOrbitAvatars(club);
+      updateJoinButton();
+  try{ updateJoinCount(); }catch(_){ }
+      celebrateClub(club); // NEW call
+      
+      // Reinitialize 3D effects for new cards
+      setTimeout(() => {
+        init3DCardEffects();
+        init3DRingEffect();
+      }, 100);
+    }
+
+    // --- Join logic ---
+    function loadJoinedClubs(){
+      try{
+        const raw = localStorage.getItem('club.joined');
+        if(!raw) return new Set();
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) return new Set(arr);
+      }catch(_){ }
+      return new Set();
+    }
+    function saveJoinedClubs(set){
+      try{
+        localStorage.setItem('club.joined', JSON.stringify(Array.from(set)));
+      }catch(_){ }
+    }
+    const joinedClubs = loadJoinedClubs();
+    // Local join count helpers
+    function loadJoinCounts(){
+      try{ const raw = localStorage.getItem('club.joinCounts'); if(!raw) return new Map(); const obj = JSON.parse(raw); return new Map(Object.entries(obj||{})); }catch(_){ return new Map(); }
+    }
+    function saveJoinCounts(map){
+      try{ const obj = Object.fromEntries(map.entries()); localStorage.setItem('club.joinCounts', JSON.stringify(obj)); }catch(_){ }
+    }
+    const localJoinCounts = loadJoinCounts();
+    function bumpJoinCountFor(key, delta){ const cur = localJoinCounts.get(key)||0; const next = Math.max(0, cur + delta); localJoinCounts.set(key, next); saveJoinCounts(localJoinCounts); }
+    function updateJoinButton(){
+      const btn = document.getElementById('join-btn');
+      if(!btn) return;
+      const joined = joinedClubs.has(selectedClubKey);
+      btn.textContent = joined ? "Joined ✓" : "Join Club";
+      btn.classList.toggle('joined', joined);
+      btn.setAttribute('aria-pressed', joined);
+    }
+    function updateJoinCount(){
+      const el = document.getElementById('join-count'); if(!el) return;
+      // Prefer DB-provided members_count when available (active members),
+      // fallback to local storage counts for static/demo mode.
+      let n = 0;
+      try{
+        const club = (Array.isArray(clubs) ? clubs : []).find(c=>c.key===selectedClubKey);
+        if (club && typeof club.members_count === 'number') {
+          n = club.members_count;
+        } else {
+          n = localJoinCounts.get(selectedClubKey) || 0;
+        }
+      }catch(_){
+        try{ n = localJoinCounts.get(selectedClubKey) || 0; }catch(__){}
+      }
+      el.textContent = `${n} member${n===1?'':'s'} joined`;
+    }
+    document.getElementById('join-btn').addEventListener('click',()=>{
+      const was = joinedClubs.has(selectedClubKey);
+      // Do not mutate server counts if DB provided; only adjust local fallback
+      const club = (Array.isArray(clubs) ? clubs : []).find(c=>c.key===selectedClubKey);
+      const hasServerCount = club && typeof club.members_count === 'number';
+      if(was){
+        joinedClubs.delete(selectedClubKey);
+        if(!hasServerCount) bumpJoinCountFor(selectedClubKey,-1);
+        showClubToast('Left club');
+      }
+      else {
+        joinedClubs.add(selectedClubKey);
+        if(!hasServerCount) bumpJoinCountFor(selectedClubKey, +1);
+        showClubToast('Joined club');
+      }
+      updateJoinButton();
+      updateJoinCount();
+      saveJoinedClubs(joinedClubs);
+    });
+
+    // --- Search Icon Toggle & Handler ---
+    const searchBtn = document.getElementById('search-btn');
+    const searchBar = document.getElementById('search-bar');
+    const searchInput = document.getElementById('club-search');
+    // Restore persisted search term if available
+    try{
+      const st = localStorage.getItem('club.searchTerm');
+      if(st){ searchTerm = st.toLowerCase(); searchInput.value = st; }
+    }catch(_){ }
+    searchBtn.onclick = function() {
+      searchBtn.style.display = "none";
+      searchBar.classList.add("active");
+      setTimeout(()=>searchInput.focus(), 60);
+    };
+    searchInput.onblur = function() {
+      searchBar.classList.remove("active");
+      searchBtn.style.display = "flex";
+    };
+    searchInput.oninput = function() {
+      searchTerm = this.value.trim().toLowerCase();
+      try{ localStorage.setItem('club.searchTerm', this.value.trim()); }catch(_){ }
+      renderClubList();
+    };
+
+    /* Emoji pools per club type */
+    const clubEmojiMap = {
+      music:['🎵','🎶','🎹'],
+      art:['🎨','🖌️','🖼️'],
+      coding:['💻','⚙️','🧠'],
+      public:['🎤','📣','🗣️'],
+      food:['🍳','🍽️','🥗'],
+      science:['🧬','🔬','🧪'],
+      default:['⭐','🌟','✨']
+    };
+
+    // UPDATED celebrateClub to assign variables instead of transform strings
+    function celebrateClub(club){
+      const root = document.getElementById('club-burst-root');
+      if(!root) return;
+      root.innerHTML='';
+
+      const types = club.type || [];
+      const pool = [...new Set(types.flatMap(t => (clubEmojiMap[t]||[])))];
+      if(!pool.length) pool.push(...clubEmojiMap.default);
+
+      const wrap = document.querySelector('.club-image-wrapper');
+      if(!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const originX = rect.left + rect.width/2;
+      const originY = rect.top  + rect.height/2;
+
+      const COUNT = 26;
+      for(let i=0;i<COUNT;i++){
+        const span = document.createElement('span');
+        span.className='global-burst';
+        span.textContent = pool[i % pool.length];
+
+        const scatterR = Math.random()*40;
+        const scatterA = Math.random()*Math.PI*2;
+        const startX = originX + Math.cos(scatterA)*scatterR;
+        const startY = originY + Math.sin(scatterA)*scatterR;
+
+        const driftX = (Math.random()*2 - 1) * 300;
+        const rise   = (160 + Math.random()*40) + 'vh';          // was 220–280vh
+        const size   = (18 + Math.random()*28) + 'px';
+        const scale0 = (0.50 + Math.random()*0.25).toFixed(2);
+        const scale1 = (0.95 + Math.random()*0.40).toFixed(2);
+        const delay  = (Math.random()*1.25).toFixed(3)+'s';
+        const dur    = (10 + Math.random()*4).toFixed(3)+'s';     // was 7.2–9.2s
+
+        span.style.setProperty('--x0', startX + 'px');
+        span.style.setProperty('--y0', startY + 'px');
+        span.style.setProperty('--dx', driftX + 'px');
+        span.style.setProperty('--rise', rise);
+        span.style.setProperty('--s', scale0);
+        span.style.setProperty('--s2', scale1);
+        span.style.setProperty('--fs', size);
+        span.style.setProperty('--dur', dur);
+        span.style.animationDelay = delay;
+
+        root.appendChild(span);
+      }
+      setTimeout(()=>{ if(root.childElementCount) root.innerHTML=''; }, 16000);
+    }
+
+    // --- Gallery View More Functionality ---
+    function viewMoreGallery(clubKey) {
+      const club = clubs.find(c => c.key === clubKey);
+      if (!club || !club.images) return;
+      
+      const galleryCard = document.querySelector('.gallery-card');
+      if (!galleryCard) return;
+      
+      const thumbGrid = galleryCard.querySelector('.thumb-grid');
+      const viewMoreBtn = galleryCard.querySelector('.gallery-view-more');
+      
+      if (thumbGrid && viewMoreBtn) {
+        // Show all images
+        thumbGrid.innerHTML = club.images.map(src => 
+          `<div class="thumb"><img src="${src}" alt="Club image" loading="lazy"></div>`
+        ).join('');
+        
+        // Hide the view more button
+        viewMoreBtn.style.display = 'none';
+        
+        // Add a subtle animation
+        thumbGrid.style.opacity = '0.7';
+        setTimeout(() => {
+          thumbGrid.style.transition = 'opacity 0.3s ease';
+          thumbGrid.style.opacity = '1';
+        }, 50);
+        // Smooth scroll gallery into view on mobile
+        try{ if(window.matchMedia && window.matchMedia('(max-width: 900px)').matches){ galleryCard.scrollIntoView({ behavior:'smooth', block:'start' }); } }catch(_){ }
+      }
+    }
+
+    // Modern 3D Hover Effect (like CodeSandbox)
+    function init3DCardEffects() {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(prefersReducedMotion) return; // Skip heavy transforms for reduced motion
+      const cards = document.querySelectorAll('.info-card');
+      
+      cards.forEach(card => {
+        let bounds;
+        
+        function rotateToMouse(e) {
+          const mouseX = e.clientX;
+          const mouseY = e.clientY;
+          const leftX = mouseX - bounds.x;
+          const topY = mouseY - bounds.y;
+          const center = {
+            x: leftX - bounds.width / 2,
+            y: topY - bounds.height / 2
+          }
+          const distance = Math.sqrt(center.x**2 + center.y**2);
+          
+          card.style.transform = `
+            scale3d(1.07, 1.07, 1.07)
+            rotate3d(
+              ${center.y / 100},
+              ${-center.x / 100},
+              0,
+              ${Math.log(distance) * 2}deg
+            )
+          `;
+          
+          // Update glow position
+          card.style.setProperty('--x', `${center.x * 2 + bounds.width/2}px`);
+          card.style.setProperty('--y', `${center.y * 2 + bounds.height/2}px`);
+        }
+        
+        card.addEventListener('mouseenter', () => {
+          bounds = card.getBoundingClientRect();
+          document.addEventListener('mousemove', rotateToMouse);
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          document.removeEventListener('mousemove', rotateToMouse);
+          card.style.transform = '';
+          card.style.background = '';
+        });
+      });
+    }
+
+    // Modern 3D Ring Effect
+    function init3DRingEffect() {
+      const ringWrapper = document.querySelector('.club-image-wrapper');
+      
+      if (!ringWrapper) return;
+      if (ringWrapper.dataset.tiltInit === '1') return; // Prevent duplicate listeners
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(prefersReducedMotion){
+        ringWrapper.dataset.tiltInit = '1';
+        return; // Skip attaching heavy transform interactions
+      }
+      
+      let bounds;
+      
+      function rotateToMouse(e) {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+        const leftX = mouseX - bounds.x;
+        const topY = mouseY - bounds.y;
+        const center = {
+          x: leftX - bounds.width / 2,
+          y: topY - bounds.height / 2
+        }
+        const distance = Math.sqrt(center.x**2 + center.y**2);
+        
+        ringWrapper.style.transform = `
+          scale3d(1.1, 1.1, 1.1)
+          rotate3d(
+            ${center.y / 80},
+            ${-center.x / 80},
+            0,
+            ${Math.log(distance) * 3}deg
+          )
+        `;
+        
+        // Counter-rotate avatars to keep them upright
+        const avatars = document.querySelectorAll('.member-avatar');
+        avatars.forEach(avatar => {
+          const rotateX = -(center.y / 80);
+          const rotateY = (center.x / 80);
+          const isHovered = avatar.matches(':hover');
+          const scale = isHovered ? 'scale(1.2)' : '';
+          avatar.style.transform = `rotate3d(${-rotateX}, ${-rotateY}, 0, ${-Math.log(distance) * 3}deg) ${scale}`;
+        });
+      }
+      
+      ringWrapper.addEventListener('mouseenter', () => {
+        bounds = ringWrapper.getBoundingClientRect();
+        document.addEventListener('mousemove', rotateToMouse);
+      });
+      
+      ringWrapper.addEventListener('mouseleave', () => {
+        document.removeEventListener('mousemove', rotateToMouse);
+        ringWrapper.style.transform = '';
+        
+        // Reset avatars
+        const avatars = document.querySelectorAll('.member-avatar');
+        avatars.forEach(avatar => {
+          avatar.style.transform = '';
+        });
+      });
+
+      ringWrapper.dataset.tiltInit = '1';
+    }
+
+    // --- On Load ---
+    renderFilters();
+    renderClubList();
+    renderInfoCards(clubs[0]);
+    renderOrbitAvatars(clubs[0]);
+    document.getElementById('current-title').textContent = clubs[0].name;
+    document.getElementById('current-coordinator').textContent = clubs[0].faculty;
+    document.getElementById('current-desc').textContent = clubs[0].desc;
+    (function initInner(){
+      const first = clubs[0];
+      const ringCenter = document.getElementById('ring-center');
+      if(ringCenter){
+        const innerSrc = (first.images && first.images.length ? first.images[0] : first.img);
+        ringCenter.style.backgroundImage = `url('${innerSrc}')`;
+      }
+    })();
+  updateJoinButton();
+  try{ updateJoinCount(); }catch(_){ }
+
+    // Initialize 3D card effects
+    setTimeout(() => {
+      init3DCardEffects();
+      init3DRingEffect();
+    }, 100);
+
+    // Deep-link support: select club by ?club=key or by name/type fragment ?q=
+    (function selectFromQuery(){
+      try{
+        const params = new URLSearchParams(window.location.search);
+        const key = params.get('club');
+        const q = params.get('q');
+        if(key){ const has = clubs.some(c=>c.key===key); if(has){ selectClub(key); return; } }
+        if(q){
+          const ql = q.trim().toLowerCase();
+          // Persist search
+          try{ localStorage.setItem('club.searchTerm', q); }catch(_){ }
+          searchTerm = ql; const si = document.getElementById('club-search'); if(si){ si.value = q; }
+          // Try exact key, then name, then type
+          const ek = clubs.find(c=>c.key===ql); if(ek){ selectClub(ek.key); return; }
+          const byName = clubs.find(c=>c.name.toLowerCase().includes(ql)); if(byName){ selectClub(byName.key); return; }
+          const byType = clubs.find(c=>Array.isArray(c.type) && c.type.some(t=>t.toLowerCase().includes(ql))); if(byType){ selectClub(byType.key); return; }
+          renderClubList();
+        }
+      }catch(_){ }
+    })();
+
+    // Share link button
+    (function wireShare(){
+      try{
+        const btn = document.getElementById('share-btn'); if(!btn) return;
+        btn.addEventListener('click', async ()=>{
+          try{
+            const url = new URL(window.location.href);
+            url.searchParams.delete('q');
+            url.searchParams.set('club', selectedClubKey);
+            const text = url.toString();
+            if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); showClubToast('Link copied'); }
+            else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showClubToast('Link copied'); }
+          }catch(_){ showClubToast('Unable to copy'); }
+        });
+      }catch(_){ }
+    })();
+
+    // Keyboard shortcuts
+    (function wireShortcuts(){
+      function visibleClubs(){
+        return clubs.filter(club => {
+          const typeMatch = (selectedFilter==="all") || (club.type && club.type.includes(selectedFilter));
+          const searchMatch = !searchTerm || club.name.toLowerCase().includes(searchTerm) || (club.desc && club.desc.toLowerCase().includes(searchTerm));
+          return typeMatch && searchMatch;
+        });
+      }
+      function focusClubInList(key){ try{ const el = document.querySelector(`.rp-list .club-item[data-key="${key}"]`); if(el){ el.focus({ preventScroll:true }); el.scrollIntoView({ block:'nearest', behavior:'smooth' }); } }catch(_){ }
+      }
+      document.addEventListener('keydown', (e)=>{
+        if(e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.isContentEditable)) return;
+        const list = visibleClubs(); if(!list.length) return;
+        const idx = Math.max(0, list.findIndex(c=>c.key===selectedClubKey));
+        if(e.key==='ArrowRight'){ const next = list[Math.min(idx+1, list.length-1)]; if(next){ selectClub(next.key); } }
+        else if(e.key==='ArrowLeft'){ const prev = list[Math.max(idx-1, 0)]; if(prev){ selectClub(prev.key); } }
+        else if(e.key==='ArrowDown'){ const next = list[Math.min(idx+1, list.length-1)]; if(next){ selectClub(next.key); focusClubInList(next.key); } }
+        else if(e.key==='ArrowUp'){ const prev = list[Math.max(idx-1, 0)]; if(prev){ selectClub(prev.key); focusClubInList(prev.key); } }
+        else if(e.key==='Escape'){ if(searchBar.classList.contains('active')){ searchInput.blur(); } }
+      });
+    })();
+
+    // Mini toast helper
+    function showClubToast(text){
+      try{ const el = document.getElementById('clubToast'); if(!el) return; el.textContent = text; el.style.opacity = '1'; clearTimeout(showClubToast._t); showClubToast._t = setTimeout(()=>{ el.style.opacity = '0'; }, 1800); }catch(_){ }
+    }
+  </script>
+</body>
+</html>

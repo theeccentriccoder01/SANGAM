@@ -1,0 +1,51 @@
+[
+    {
+        "name": "Seoul",
+        "lat": 37.5665,
+        "lng": 126.9780,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Bangkok",
+        "lat": 13.7563,
+        "lng": 100.5018,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Jakarta",
+        "lat": -6.2088,
+        "lng": 106.8456,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Nairobi",
+        "lat": -1.2921,
+        "lng": 36.8219,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Cairo",
+        "lat": 30.0444,
+        "lng": 31.2357,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Riyadh",
+        "lat": 24.7136,
+        "lng": 46.6753,
+        "size": 0.55,
+        "type": "capital"
+    },
+    {
+        "name": "Doha",
+        "lat": 25.2854,
+        "lng": 51.5310,
+        "size": 0.5,
+        "type": "capital"
+    }
+]

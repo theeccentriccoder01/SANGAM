@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Placements – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Hover effect for sidebar icons */
+.sidebar-icons span {
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.sidebar-icons span:hover {
+  transform: scale(1.15);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Hover effect for left filter buttons */
+.filter-btn {
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover {
+  transform: scale(1.1);
+  background: #f5f9ff;
+  color: #0c2e8a;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Hover effect for student list cards */
+.student-item {
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.student-item:hover {
+  transform: translateY(-4px);
+  background: #e3eeff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+    :root{
+      /* Layout dimensions */
+      --sidebar-width: 100px;
+      --right-panel-width: 300px;
+      --container-max-width: 1200px;
+      --container-border-radius: 28px;
+      
+      /* Shoolini-themed sidebar palette */
+      --brand:#e31e24;         /* primary red */
+      --brand-dark:#b7181d;    /* darker red for hover */
+      --brand-deep:#7e1013;    /* deepest red for accents/shadows */
+      --brand-soft:#fff3f3;    /* light red tint */
+      --ink:#1e2430;
+
+      /* existing app vars */
+      --card-bg: linear-gradient(180deg, #f7faff 0%, #ffffff 100%);
+      --card-border:#e6efff;
+      --accent:#4e9aff;
+      --muted:#3a4a6a;
+      --ring-track:#e9f0ff;
+      
+      /* Animation durations */
+      --hover-duration: 0.2s;
+      --focus-duration: 0.3s;
+    }
+
+    /* Lock the page height and prevent global scroll */
+    html, body { height: 100%; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{
+      /* Refined site-wide background gradient (soft cool -> warm brand) */
+      background:
+        radial-gradient(110% 90% at 15% 50%, rgba(227,30,36,0.05), transparent 60%),
+        radial-gradient(95% 85% at 90% 85%, rgba(227,30,36,0.10), transparent 70%),
+        linear-gradient(135deg,#f9fafc 0%, #f1f6ff 36%, #ffe6e7 78%, #ffd9db 100%);
+      display:flex;
+      justify-content:center;
+      align-items:stretch;   /* stretch to full height */
+      min-height:100%;
+      overflow:hidden;       /* stop page scroll */
+    }
+
+    /* Container fills the viewport height */
+    .container{
+      display:grid;
+      grid-template-columns: var(--sidebar-width) 1fr var(--right-panel-width);
+      width: var(--container-max-width);
+      height:100vh;          /* lock to viewport height */
+      border-radius: var(--container-border-radius);
+      /* Gradient now lives on container so it is background of all content */
+      background:
+        radial-gradient(120% 90% at 85% 82%, rgba(227,30,36,0.18), rgba(227,30,36,0) 70%),
+        radial-gradient(95% 85% at 12% 18%, rgba(78,154,255,0.16), transparent 70%),
+        linear-gradient(135deg,#f9fafc 0%, #f1f6ff 34%, #ffe3e4 74%, #ffd6d8 100%);
+      overflow:hidden;
+      box-shadow:0 18px 46px -6px rgba(0,0,0,.18), 0 4px 18px rgba(0,0,0,.08);
+      position:relative;
+    }
+
+    /* ---------- LEFT SIDEBAR (Shoolini theme) ---------- */
+    .sidebar{
+      position:relative;
+      background:
+        linear-gradient(180deg, rgba(227,30,36,0.95) 0%, rgba(183,24,29,0.96) 55%, rgba(126,16,19,0.98) 100%),
+        radial-gradient(120% 80% at 50% -20%, rgba(255,255,255,0.16) 0%, transparent 70%);
+      display:flex;flex-direction:column;align-items:center;
+      padding:18px 0 10px;
+      color:#fff;
+      overflow:hidden; /* keep clean */
+    }
+    /* crest header */
+    .su-crest{
+      width:64px;height:64px;border-radius:16px;
+      background:linear-gradient(180deg,#fff 0%, #ffe8e8 100%);
+      display:grid;place-items:center;
+      box-shadow:0 8px 20px rgba(0,0,0,.15), inset 0 0 0 2px rgba(227,30,36,.15);
+    }
+    .su-crest span{
+      font-weight:800;font-size:26px;line-height:1;color:var(--brand);
+    }
+    .su-tag{
+      margin-top:8px;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;
+      color:#fff;opacity:.9;font-weight:600;text-align:center;
+    }
+    .su-divider{
+      width:68%;height:1px;margin:14px 0 12px;
+      background:linear-gradient(90deg,transparent, rgba(255,255,255,.45), transparent);
+    }
+
+    .sidebar-content{
+    /* make it a positioning context and fill remaining height */
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* Center filter buttons (and anything below search) vertically */
+  .sidebar-content .filter-column{
+    margin:40px 0 16px; /* was 6px 0 16px */
+  }
+
+  /* Ensure search bar still flows at top */
+  .sidebar-content #search-btn,
+  .sidebar-content #search-bar{
+    position:relative;
+    z-index:2;
+  }
+
+  /* Mobile: restore normal flow */
+  @media (max-width:900px){
+    .sidebar-content{
+      position:static;
+    }
+    .sidebar-content .filter-column{
+      position:relative;
+      top:auto;
+      left:auto;
+      transform:none;
+      margin:6px 0 16px;
+    }
+  }
+
+    .sidebar-content{width:100%;display:flex;flex-direction:column;align-items:center;}
+
+    /* controls adopt brand */
+    .search-icon{
+      margin:6px 0 12px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+      border-radius:10px;color:#fff;transition:all .18s;
+      backdrop-filter:saturate(140%) blur(3px);
+    }
+    .search-icon:hover{background:#fff;color:var(--brand);border-color:#fff;}
+
+    .search-bar{width:84%;display:none;margin-bottom:12px;}
+    .search-bar.active{display:block;}
+    .search-bar input{
+      width:100%;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.55);
+      outline:none;font-size:14px;background:rgba(255,255,255,.9);color:#222;
+    }
+
+    .filter-column{display:flex;flex-direction:column;gap:10px;margin:40px 0 16px;width:100%;align-items:center;}
+    .filter-btn{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+      border-radius:9px;color:#fff;width:40px;height:40px;font-size:21px;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;
+    }
+    .filter-btn:hover,.filter-btn.active{background:#fff;color:var(--brand);border-color:#fff;transform:translateY(-1px);}
+
+    .sidebar-icons{margin-top:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:10px;}
+    .sidebar-icons span{
+      color:#fff;opacity:.9;font-size:18px;display:flex;width:42px;height:42px;border-radius:10px;
+      align-items:center;justify-content:center;transition:all .18s;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+    }
+    .sidebar-icons span:hover{background:#fff;color:var(--brand);border-color:#fff;}
+
+    /* subtle edge highlight */
+    .sidebar::after{
+      content:"";position:absolute;right:-1px;top:0;bottom:0;width:1px;background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(255,255,255,.25), rgba(0,0,0,.06));
+    }
+
+    /* ---------- MAIN / RIGHT (your existing layout) ---------- */
+    .main{
+      padding:12px 36px 28px;
+      display:flex;flex-direction:column;gap:20px;
+      overflow:visible; /* allow 3D/shadows to extend; right panel handles scroll */
+      position:relative; /* for overlays */
+      background:rgba(255,255,255,0.52);
+      backdrop-filter:saturate(150%) blur(8px);
+    }
+
+    /* Subtle grid & glow overlays (lighter for performance) */
+  .main::before{ content:none; }
+  .main::after{ content:none; }
+    /* Keep stacking context: content above overlays */
+    .main > *{position:relative;z-index:1;}
+
+    /* Unified right panel gradient (mirrors main for cohesion) */
+    .right-panel{
+      background:rgba(255,255,255,0.50);
+      backdrop-filter:saturate(150%) blur(8px);
+      position:relative;
+    }
+  .right-panel::before{ content:none; }
+    .right-panel > *{position:relative;z-index:1;}
+
+    @media (prefers-reduced-motion:reduce){
+      .main::before{background-image:linear-gradient(60deg,rgba(255,255,255,0.25) 0.6px,transparent 0),linear-gradient(0deg,rgba(255,255,255,0.3) 0.6px,transparent 0);} /* drop animated / complex radial accents */
+      .main::after{display:none;}
+    }
+
+    /* Only the RIGHT panel scrolls */
+    .right-panel{
+      /* Removed flat background so earlier gradient definition applies */
+      padding:32px 16px 16px;
+      overflow-y:auto;      /* independent scrolling here */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* HERO — locked layout */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 320px;   /* text | fixed photo column */
+      column-gap:40px;
+      align-items:start;                  /* align tops so photo doesn't drift */
+      flex:0 0 auto;                      /* don’t grow; keep fixed */
+    }
+    .info{max-width:520px;}
+    .info h2{font-size:26px;font-weight:700;padding-top:90px;} /* your spacing */
+    .info h4{color:#3a67ae;font-weight:500;margin-top:6px;}
+    .info p{color:#555;margin-top:12px;font-size:15.2px;line-height:1.6;}
+    .photo-wrap{
+      width:320px;height:320px;           /* fixed footprint */
+      justify-self:end;                   /* pin to the right of hero */
+      display:flex;align-items:center;justify-content:center;
+    }
+  .photo-wrap{perspective: 900px;}
+  .photo{width:220px;height:220px;border-radius:50%;border:8px solid var(--accent);background-size:cover;background-position:center;transform-style:preserve-3d;transition:transform .18s ease, box-shadow .22s ease;will-change: transform;}
+  .photo.tilt-active{box-shadow:0 22px 48px -12px rgba(0,0,0,.30), 0 12px 24px rgba(0,0,0,.12);} 
+    .photo-glow{box-shadow:0 0 0 0 rgba(255,196,0,.6);animation:goldGlow 1.2s ease-in-out 3;}
+    @keyframes goldGlow{0%{box-shadow:0 0 0 0 rgba(255,196,0,.6);}50%{box-shadow:0 0 34px 10px rgba(255,196,0,.55);}100%{box-shadow:0 0 0 0 rgba(255,196,0,0);}}
+
+    /* TWO cards, equal height — keep inside area non-scrolling */
+    .cards-section{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(300px,1fr));
+      gap:28px;
+      align-items:stretch;
+  flex:1 1 auto;        /* occupy remaining space */
+  overflow:visible;      /* allow 3D/shadows to extend */
+  perspective: 1000px;  /* enable 3D for child cards */
+    }
+    .info-card{
+      position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.70) 100%);border:1px solid rgba(255,255,255,0.6);
+      border-radius:18px;padding:24px;box-shadow:0 6px 18px rgba(44,72,121,.10);
+      overflow:hidden;display:flex;flex-direction:column;height:70%;
+      transition:transform .18s, box-shadow .22s, border-color .22s;
+    }
+  /* Shine effect for cards */
+  .info-card::after, .ec-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -40%;
+    width: 30%; height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.0) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border-radius: inherit;
+    z-index: 2;
+  }
+  /* Keep shine available on focus only (hover disabled elsewhere) */
+  .info-card:focus-within::after, .ec-card:focus-within::after {
+    opacity: 1;
+    animation: shine-sweep 0.8s linear;
+  }
+  @keyframes shine-sweep {
+    0% { left: -75%; }
+    100% { left: 120%; }
+  }
+  .info-card:hover{ transform:none; background:linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.70) 100%) !important; border-color: rgba(255,255,255,0.6) !important; box-shadow:0 18px 32px -10px rgba(0,0,0,.22), 0 10px 20px rgba(0,0,0,.12) !important; }
+
+  /* Remove hover color effect for ec-card (skills and company cards) */
+  .ec-card:hover, .ec-card:focus-within {
+    background: inherit;
+    color: inherit;
+    box-shadow: none;
+  }
+  .info-card::after{ content:none; }
+  /* CodePen-like expanding circle hover effect */
+  .ec-card { position:relative; isolation:isolate; --ec-bg:#ffd861; --ec-bg-light:#ffeeba; --ec-shadow:rgba(255,215,97,0.45); --ec-text-hover:#2c3244; background:linear-gradient(145deg,var(--ec-bg-light), #ffffff 70%); transform-style:preserve-3d; will-change: transform; transition: transform .18s ease, box-shadow .22s ease; overflow:hidden; }
+  .ec-card.skill-card { --ec-bg:#4e9aff; --ec-bg-light:#ddecff; --ec-shadow:rgba(78,154,255,0.55); }
+  .ec-card.company-card { --ec-bg:#e31e24; --ec-bg-light:#ffe1e2; --ec-shadow:rgba(227,30,36,0.50); }
+  /* Disable radial color overlay entirely to avoid blending */
+  .ec-card::before { content: none !important; }
+  /* Keep original background on hover/focus; add subtle lift shadow */
+  .ec-card:hover, .ec-card:focus-within { background:linear-gradient(145deg,var(--ec-bg-light), #ffffff 70%) !important; box-shadow:0 18px 32px -10px var(--ec-shadow), 0 10px 20px rgba(0,0,0,.10) !important; }
+  .ec-card > * { position:relative; z-index:1; }
+  .ec-card .title { transition:color .4s; }
+  .ec-card:hover .title, .ec-card:focus-within .title { color:inherit; }
+  .ec-card:hover { transform: none; background:inherit; }
+  .ec-card.tilt-active { z-index: 3; }
+  /* Integrate with reveal layers */
+  .ec-card .reveal-hint { background:linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,255,255,.70)); font-size:13px; letter-spacing:1px; }
+  .dark .ec-card { --ec-text-hover:#10141f; }
+  @media (max-width:900px){ .ec-card { box-shadow:0 8px 22px -4px var(--ec-shadow); } }
+  @media (prefers-reduced-motion: reduce){ .ec-card{ transform:none !important; } }
+  /* Card inner depth when tilting */
+  .ec-card .head-icon, .ec-card .title, .ec-card .desc, .ec-card .ring-grid { transition: transform .18s ease; will-change: transform; }
+  .ec-card.tilt-active .head-icon { transform: translateZ(24px); }
+  .ec-card.tilt-active .title { transform: translateZ(16px); }
+  .ec-card.tilt-active .ring-grid, .ec-card.tilt-active .desc { transform: translateZ(12px); }
+  .ec-card.tilt-active { box-shadow: 0 22px 42px -12px rgba(0,0,0,.25), 0 12px 24px rgba(0,0,0,.12) !important; }
+  
+  /* Remove hover color overlay and shine on ec-card */
+  .ec-card:hover::before { transform: scale(0) !important; }
+  .ec-card:hover::after { opacity: 0 !important; animation: none !important; }
+
+  /* Preserve border on hover */
+  .info-card:hover { border-color: rgba(255,255,255,0.6) !important; }
+
+  /* Immediate light lift before JS tilt kicks in */
+  /* Let JS control transform for smoother 3D tilt; hover shadow/background handled above */
+  /* (no transform override here) */
+    .card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+    .head-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#eef3ff;border:1px solid #d7e2ff;color:#355;font-weight:700;}
+    .title{font-size:16.6px;font-weight:700;color:#2a3253;}
+    .divider{height:1px;background:linear-gradient(90deg,#eaf1ff 0%, #e3ecff 100%);margin:10px 0 14px;}
+    .desc{font-size:15px;color:#234;}
+    .muted{color:var(--muted);font-size:13.8px;}
+    .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px;border:1px solid #4e9aff;background:linear-gradient(135deg,#e6f2ff,#ffffff);color:#1d49a7;font-weight:600;font-size:13px;text-decoration:none;margin-top:14px;position:relative;overflow:hidden;transition:background .35s, color .35s, box-shadow .35s, transform .25s,border-color .35s;}
+  .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#4e9aff,#1d49a7);opacity:0;transition:opacity .4s;}
+  .btn span{position:relative;z-index:1;}
+  .btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px -6px rgba(32,96,170,.45),0 4px 12px rgba(0,0,0,.15);border-color:#2d6fd1;}
+  .btn:hover::before{opacity:1;}
+  .btn:active{transform:translateY(0);box-shadow:0 5px 14px -4px rgba(32,96,170,.55);} 
+
+    /* Rings */
+    .ring-grid{display:grid;grid-template-columns:repeat(3, minmax(90px,1fr));gap:16px;margin-top:2px;}
+    .ring{display:flex;flex-direction:column;align-items:center;gap:8px;}
+    .circle{
+      --p:0; width:74px;height:74px;border-radius:50%;
+      background:
+        conic-gradient(var(--accent) calc(var(--p)*1%), transparent 0),
+        radial-gradient(#fff 58%, transparent 60%),
+        radial-gradient(var(--ring-track) 60%, transparent 62%);
+      display:grid;place-items:center;
+    }
+    .val{font-weight:700;color:#1d2b55;font-size:14px;}
+    .name{font-size:12.5px;color:#3b4a6b;text-align:center;line-height:1.2;min-height:2.4em;}
+    .co-logo{display:inline-flex;width:38px;height:38px;border-radius:10px;background:#eef3ff;border:1px solid #d7e2ff;align-items:center;justify-content:center;font-weight:700;color:#355;}
+
+    /* Right list + popup */
+  .right-panel{perspective:1000px;} /* enable 3D context */
+  .student-item{background:linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.80) 100%);/* removed blur for crisp text */padding:13px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.08);cursor:pointer;transition:background .25s, transform .25s ease, box-shadow .25s;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform, box-shadow;}
+    .student-item::after{ content:none; }
+    .student-item:hover,.student-item.active{background:linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.86) 100%);box-shadow:0 14px 26px -6px rgba(0,0,0,.20),0 6px 14px rgba(0,0,0,.12);}    
+    .student-item.tilt-active{transition:transform .08s, box-shadow .25s;} /* while moving */
+    @media (prefers-reduced-motion:reduce){
+      .student-item{transform:none !important;}
+    }
+    .student-thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;margin-right:12px;background:#f5f8ff;}
+    .student-thumb img{width:100%;height:100%;object-fit:cover;}
+    .student-details{flex:1;}
+    .student-details h5{font-size:15px;font-weight:600;}
+  .student-details small{display:none;} /* legacy hidden */
+  /* New structured lines for company and role */
+  .student-details .company{font-size:13px;font-weight:600;color:#2a3253;line-height:1.15;}
+  .student-details .role{font-size:12.5px;color:#6a6a6a;line-height:1.15;}
+  /* Force consistent height for cards */
+  .student-item{min-height:90px;}
+  .hover-popup{position:fixed;z-index:9999;pointer-events:none;min-width:240px;max-width:320px;background:#fff;border:1px solid #e4ecff;border-radius:14px;box-shadow:0 12px 24px rgba(46,67,136,.18);padding:12px 14px;display:none;transform-style:preserve-3d;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,0.96));opacity:0;transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;overflow:hidden;}
+  .hover-popup.show{opacity:1;--s:1;box-shadow:0 16px 36px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.10);} 
+  .hover-popup::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 80%);transform:translateX(-120%);filter:blur(0.5px);border-radius:inherit;pointer-events:none;opacity:0;will-change:transform;}
+  .hover-popup.shine-once::after{opacity:.9;animation:popup-shine-sweep 0.9s ease-out forwards;}
+  @keyframes popup-shine-sweep { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+    .hover-popup .pp-title{font-weight:700;color:#1f2d55;font-size:14px;}
+    .hover-popup .pp-meta{font-size:12.8px;color:#3a4a6a;}
+    .hover-popup .pp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+    .hover-popup .pp-pill{background:#eef4ff;border:1px solid #d6e4ff;border-radius:999px;padding:4px 8px;font-size:12px;color:#2a4da8;}
+
+    .celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+    .rupee{position:absolute;font-size:20px;opacity:.95;animation:drop 1.6s cubic-bezier(.2,.7,.2,1) forwards, sway 2s ease-in-out infinite alternate;}
+    @keyframes drop{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+    @keyframes sway{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+
+    /* Loading and empty states */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    
+    .loading::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      margin-right: 10px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive: on small screens, hide right panel and allow main to scroll */
+    @media (max-width:1200px){.container{width:100vw;}}
+    @media (max-width:900px){
+      .container{grid-template-columns:70px 1fr;}
+      .right-panel{display:none;}
+      .main{overflow:auto;}      /* allow scroll on mobile since right panel is hidden */
+      .cards-section{grid-template-columns:1fr;}
+      .hero{grid-template-columns:1fr;}         /* stack on small screens */
+      .photo-wrap{justify-self:start;width:260px;height:260px}
+      .photo{width:190px;height:190px;border-width:6px;}
+
+      /* compact sidebar bits */
+      .su-crest{width:52px;height:52px;border-radius:14px;}
+      .su-crest span{font-size:22px;}
+      .sidebar-icons span,.filter-btn,.search-icon{width:38px;height:38px;}
+    }
+
+    /* REMOVE absolute centering introduced earlier */
+    /* Deleted:
+    .sidebar-content{
+      position:relative;
+      flex:1;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    .sidebar-content .filter-column{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      margin:0;
+      width:100%;
+    }
+    .sidebar-content #search-btn,
+    .sidebar-content #search-bar{
+      position:relative;
+      z-index:2;
+    }
+    @media (max-width:900px){
+      .sidebar-content{ position:static; }
+      .sidebar-content .filter-column{
+        position:relative;
+        top:auto; left:auto;
+        transform:none;
+        margin:6px 0 16px;
+      }
+    }
+    */
+
+    /* Keep the simple flow layout like club.html */
+    .sidebar-content{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    .filter-column{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin:40px 0 16px; /* matches club.html */
+      width:100%;
+      align-items:center;
+    }
+
+    /* (Optional) ensure no stray override later */
+    .sidebar-content .filter-column{
+      position:static;
+      transform:none;
+    }
+
+  /* 3D tilt support for info cards */
+  .cards-section{ perspective: 1000px; }
+  .ec-card{ transform-style: preserve-3d; will-change: transform; transition: transform .18s ease, box-shadow .22s ease; }
+  @media (prefers-reduced-motion: reduce){ .ec-card{ transform:none !important; } }
+
+  /* ...existing remaining styles (do not duplicate) ... */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LEFT (Shoolini-themed) -->
+    <aside class="sidebar">
+      <div class="su-crest"><span>S</span></div>
+      <div class="su-tag">Shoolini Univ.</div>
+      <div class="su-divider"></div>
+
+      <div class="sidebar-content">
+        <button id="search-btn" class="search-icon" title="Search">
+          <svg height="22" viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <div class="search-bar" id="search-bar">
+          <input id="search-input" type="text" placeholder="Search students, company..." autocomplete="off">
+        </div>
+        <div class="filter-column" id="filter-column"></div>
+      </div>
+
+     
+    </aside>
+
+    <!-- MIDDLE -->
+    <main class="main">
+      <section class="hero">
+        <div class="info">
+          <h2 id="current-name">Aisha Verma</h2>
+          <h4 id="current-meta">B.Tech CSE • 2025</h4>
+          <p id="current-about">Placed as Software Engineer at Microsoft. Passionate about scalable systems and clean code.</p>
+        </div>
+        <div class="photo-wrap">
+          <div class="photo" id="current-photo" style="background-image:url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+        </div>
+      </section>
+
+      <!-- Only TWO cards -->
+      <section class="cards-section" id="cards-section"></section>
+    </main>
+
+    <!-- RIGHT -->
+    <aside class="right-panel" id="student-list"></aside>
+  </div>
+
+  <div id="hover-popup" class="hover-popup"></div>
+  <div id="celebrate" class="celebrate"></div>
+
+  <script>
+    // Debounce function for better search performance
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    const filterDefs = [
+      {key:"all", icon:"🔎", label:"All"},
+      {key:"tech", icon:"💻", label:"Tech"},
+      {key:"design", icon:"🎨", label:"Design"},
+      {key:"finance", icon:"💼", label:"Finance"},
+      {key:"consulting", icon:"🧠", label:"Consulting"},
+      {key:"core", icon:"🏭", label:"Core Engg"},
+      {key:"management", icon:"📈", label:"Management"}
+    ];
+
+    const students = [
+      { key:"aisha", type:["tech"], name:"Aisha Verma", meta:"B.Tech CSE • 2025",
+        about:"Offered Software Engineer at Microsoft after two interview loops. Active in coding contests; mentors juniors on clean architecture.",
+        photo:"https://randomuser.me/api/portraits/women/44.jpg",
+        skills:[{name:"DSA",lvl:88},{name:"System Design",lvl:75},{name:"React",lvl:82},{name:"Node.js",lvl:78},{name:"Azure",lvl:70},{name:"SQL",lvl:72}],
+        company:{name:"Microsoft", role:"Software Engineer", ctc:"₹28 LPA", location:"Hyderabad", offerId:"MSFT-SE-2025-AV", joining:"July 2025"} },
+
+      { key:"rohan", type:["tech"], name:"Rohan Mehta", meta:"B.Tech CSE • 2025",
+        about:"Selected for Google Search infra team. Built a distributed crawler as a capstone; led the programming club.",
+        photo:"https://randomuser.me/api/portraits/men/32.jpg",
+        skills:[{name:"C++",lvl:90},{name:"Go",lvl:76},{name:"Kubernetes",lvl:80},{name:"GCP",lvl:74},{name:"Algorithms",lvl:92},{name:"Systems",lvl:86}],
+        company:{name:"Google", role:"SWE", ctc:"₹35 LPA", location:"Bengaluru", offerId:"GOOG-SWE-2025-RM", joining:"June 2025"} },
+
+      { key:"priya", type:["finance","management"], name:"Priya Sharma", meta:"MBA • 2025",
+        about:"Hired by Deloitte as Business Analyst. Interned with a retail giant; specialized in dashboarding and forecasting.",
+        photo:"https://randomuser.me/api/portraits/women/68.jpg",
+        skills:[{name:"SQL",lvl:72},{name:"Power BI",lvl:84},{name:"Excel",lvl:88},{name:"Consulting",lvl:80},{name:"Storytelling",lvl:78},{name:"Stats",lvl:70}],
+        company:{name:"Deloitte", role:"Business Analyst", ctc:"₹14 LPA", location:"Gurugram", offerId:"DTT-BA-2025-PS", joining:"August 2025"} },
+
+      { key:"kabir", type:["core"], name:"Kabir Singh", meta:"B.Tech Mechanical • 2025",
+        about:"Placed at Tata Motors as GET. Built a SAE BAJA vehicle; interest in manufacturing and NVH testing.",
+        photo:"https://randomuser.me/api/portraits/men/12.jpg",
+        skills:[{name:"AutoCAD",lvl:86},{name:"Manufacturing",lvl:79},{name:"Six Sigma",lvl:73},{name:"Mechanics",lvl:84},{name:"MATLAB",lvl:64}],
+        company:{name:"Tata Motors", role:"GET", ctc:"₹8 LPA", location:"Pune", offerId:"TML-GET-25-KS", joining:"July 2025"} },
+
+      { key:"neha", type:["tech","design"], name:"Neha Gupta", meta:"B.Des • 2025",
+        about:"UX Designer at Adobe. Portfolio features enterprise workflows and design systems; won campus designathon.",
+        photo:"https://randomuser.me/api/portraits/women/12.jpg",
+        skills:[{name:"Figma",lvl:90},{name:"User Research",lvl:82},{name:"Prototyping",lvl:86},{name:"Visual Design",lvl:88},{name:"HTML/CSS",lvl:70}],
+        company:{name:"Adobe", role:"UX Designer", ctc:"₹18 LPA", location:"Bengaluru", offerId:"ADBE-UX-25-NG", joining:"June 2025"} },
+
+      { key:"arjun", type:["finance"], name:"Arjun Rao", meta:"B.Com (H) • 2025",
+        about:"Joined Goldman Sachs as Analyst. Final-year thesis on credit risk; captained the finance club mock-trading team.",
+        photo:"https://randomuser.me/api/portraits/men/70.jpg",
+        skills:[{name:"Modeling",lvl:85},{name:"Excel",lvl:92},{name:"Python",lvl:68},{name:"Risk",lvl:76},{name:"Accounting",lvl:80}],
+        company:{name:"Goldman Sachs", role:"Analyst", ctc:"₹22 LPA", location:"Bengaluru", offerId:"GS-ANL-25-AR", joining:"July 2025"} },
+
+      { key:"isha", type:["tech"], name:"Isha Kapoor", meta:"B.Tech IT • 2025",
+        about:"Offer from Amazon for SDE. Revamped e-commerce backend in internship; AWS certified.",
+        photo:"https://randomuser.me/api/portraits/women/15.jpg",
+        skills:[{name:"Java",lvl:88},{name:"Spring",lvl:82},{name:"AWS",lvl:78},{name:"Microservices",lvl:80},{name:"DSA",lvl:85}],
+        company:{name:"Amazon", role:"SDE I", ctc:"₹30 LPA", location:"Hyderabad", offerId:"AMZN-SDE1-25-IK", joining:"July 2025"} },
+
+      { key:"samir", type:["consulting"], name:"Samir Khan", meta:"MBA • 2025",
+        about:"Hired by KPMG in Strategy & Ops. Led a campus consulting case team to national finals.",
+        photo:"https://randomuser.me/api/portraits/men/28.jpg",
+        skills:[{name:"Strategy",lvl:84},{name:"Excel",lvl:88},{name:"PowerPoint",lvl:90},{name:"SQL",lvl:60},{name:"Finance",lvl:72}],
+        company:{name:"KPMG", role:"Associate Consultant", ctc:"₹16 LPA", location:"Mumbai", offerId:"KPMG-AC-25-SK", joining:"August 2025"} },
+
+      { key:"riya", type:["design"], name:"Riya Nair", meta:"B.Des • 2025",
+        about:"Product Designer at Swiggy. Strong HCI research; improved task success by 28% in study.",
+        photo:"https://randomuser.me/api/portraits/women/23.jpg",
+        skills:[{name:"UX Research",lvl:86},{name:"Interaction",lvl:82},{name:"Figma",lvl:90},{name:"Prototyping",lvl:85},{name:"CSS",lvl:68}],
+        company:{name:"Swiggy", role:"Product Designer", ctc:"₹17 LPA", location:"Bengaluru", offerId:"SWGY-PD-25-RN", joining:"June 2025"} },
+
+      { key:"deep", type:["tech"], name:"Deep Patel", meta:"B.Tech CSE • 2025",
+        about:"Placed at Atlassian as Frontend Engineer. Maintainer of a popular open-source React lib.",
+        photo:"https://randomuser.me/api/portraits/men/61.jpg",
+        skills:[{name:"React",lvl:92},{name:"TypeScript",lvl:88},{name:"Redux",lvl:80},{name:"Accessibility",lvl:78},{name:"Testing",lvl:74}],
+        company:{name:"Atlassian", role:"Frontend Engineer", ctc:"₹24 LPA", location:"Bengaluru", offerId:"ATLN-FE-25-DP", joining:"July 2025"} },
+
+      { key:"meera", type:["management"], name:"Meera Joshi", meta:"MBA • 2025",
+        about:"Operations Manager offer from Flipkart. Six-sigma green belt; handled last-mile pilot in internship.",
+        photo:"https://randomuser.me/api/portraits/women/49.jpg",
+        skills:[{name:"Ops",lvl:86},{name:"Supply Chain",lvl:80},{name:"Excel",lvl:88},{name:"SQL",lvl:66},{name:"Leadership",lvl:82}],
+        company:{name:"Flipkart", role:"Operations Manager", ctc:"₹15 LPA", location:"Bengaluru", offerId:"FK-OPS-25-MJ", joining:"August 2025"} },
+
+      { key:"naman", type:["core"], name:"Naman Bhat", meta:"B.Tech ECE • 2025",
+        about:"Qualcomm RTL Engineer offer. Designed FPGA-based SDR; top of embedded cohort.",
+        photo:"https://randomuser.me/api/portraits/men/9.jpg",
+        skills:[{name:"Verilog",lvl:88},{name:"VLSI",lvl:82},{name:"C",lvl:78},{name:"DSP",lvl:70},{name:"Python",lvl:64}],
+        company:{name:"Qualcomm", role:"RTL Engineer", ctc:"₹21 LPA", location:"Hyderabad", offerId:"QCOM-RTL-25-NB", joining:"July 2025"} },
+
+      { key:"tanya", type:["finance"], name:"Tanya D’Souza", meta:"BBA • 2025",
+        about:"J.P. Morgan offer in Markets Ops. Cleared NISM and Bloomberg Market Concepts.",
+        photo:"https://randomuser.me/api/portraits/women/71.jpg",
+        skills:[{name:"Ops",lvl:84},{name:"Excel",lvl:90},{name:"VBA",lvl:68},{name:"Analytics",lvl:72},{name:"Compliance",lvl:70}],
+        company:{name:"J.P. Morgan", role:"Markets Ops Analyst", ctc:"₹12 LPA", location:"Mumbai", offerId:"JPM-MO-25-TD", joining:"July 2025"} }
+    ];
+
+    let selectedFilter="all", searchTerm="", selectedKey=students[0].key;
+    const isTouch='ontouchstart' in window || navigator.maxTouchPoints>0;
+
+    // Data validation function
+    function validateStudentData(student) {
+      const required = ['key', 'name', 'meta', 'company'];
+      return required.every(field => student[field]);
+    }
+
+    // Filter valid students
+    const validStudents = students.filter(validateStudentData);
+    if (validStudents.length !== students.length) {
+      console.warn(`${students.length - validStudents.length} invalid student records found`);
+    }
+
+    function renderFilters(){
+      const col=document.getElementById('filter-column'); col.innerHTML='';
+      filterDefs.forEach(f=>{
+        const b=document.createElement('button');
+        b.className='filter-btn'+(selectedFilter===f.key?' active':'');
+        b.innerHTML=f.icon; 
+        b.title=f.label;
+        b.setAttribute('aria-label', f.label);
+        b.setAttribute('aria-pressed', selectedFilter===f.key);
+        b.onclick=()=>{selectedFilter=f.key; renderFilters(); renderStudentList();};
+        
+        // Add keyboard support
+        b.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+        
+        col.appendChild(b);
+      });
+    }
+
+    let hideTimer, showTimer;
+    function renderStudentList(){
+      const list=document.getElementById('student-list'); 
+      if (!list) {
+        console.error('Student list element not found');
+        return;
+      }
+      list.innerHTML='';
+      
+      const filtered=validStudents.filter(s=>{
+        const t = selectedFilter==='all' || s.type.includes(selectedFilter);
+        const hay=(s.name+' '+s.meta+' '+s.company.name+' '+s.company.role+' '+s.skills.map(x=>x.name).join(' ')).toLowerCase();
+        const m = !searchTerm || hay.includes(searchTerm);
+        return t && m;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div style="text-align:center;padding:20px;color:#999;">No students found</div>';
+        return;
+      }
+      
+      filtered.forEach(s=>{
+        const el=document.createElement('div');
+        el.className='student-item'+(s.key===selectedKey?' active':'');
+        el.innerHTML=`
+          <div class="student-thumb"><img src="${s.photo}" alt="${s.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHZpZXdCb3g9IjAgMCA1NiA1NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTAiIGZpbGw9IiNmNWY4ZmYiLz4KPHN2ZyB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjY2MiIHN0cm9rZS13aWR0aD0iMiI+CjxwYXRoIGQ9Im0yMCAyMS0yLTJtMi0yaC04YTIgMiAwIDAgMS0yLTJWN2EyIDIgMCAwIDEgMi0yaDd2NGEyIDIgMCAwIDAgMiAyaCI+PC9wYXRoPgo8L3N2Zz4KPC9zdmc+';"/></div>
+          <div class="student-details">
+            <h5>${s.name}</h5>
+            <div class="company">${s.company.name}</div>
+            <div class="role">${s.company.role}</div>
+          </div>
+        `;
+        el.onclick=()=>selectStudent(s.key);
+        if(!isTouch){
+          el.addEventListener('mouseenter', e=>{
+            clearTimeout(hideTimer);
+            showTimer=setTimeout(()=>{ showPopup(e,s); },120);
+          });
+          el.addEventListener('mousemove', movePopup);
+          el.addEventListener('mouseleave', ()=>{
+            clearTimeout(showTimer);
+            hideTimer=setTimeout(()=>popup.style.display='none',80);
+          });
+        }
+        list.appendChild(el);
+      });
+  initStudentTilt();
+    }
+
+    const popup=document.getElementById('hover-popup');
+    function showPopup(evt,s){
+      const pills=s.skills.slice(0,4).map(sk=>`<span class="pp-pill">${sk.name}</span>`).join('');
+      popup.innerHTML=`
+        <div class="row"><span class="co-logo">${initials(s.company.name)}</span>
+          <div><div class="pp-title">${s.name}</div><div class="pp-meta">${s.meta}</div></div>
+        </div>
+        <div class="pp-meta"><b>${s.company.name}</b> • ${s.company.role} • ${s.company.location}</div>
+        <div class="pp-meta" style="margin-top:4px;">CTC: <b>${s.company.ctc}</b></div>
+        <div class="pp-pills">${pills}</div>`;
+      popup.style.display='block';
+      // small delay lets layout settle before animating
+      requestAnimationFrame(()=>{
+        popup.classList.add('show');
+        popup.classList.remove('shine-once');
+        // trigger shine once per show
+        void popup.offsetWidth; // reflow
+        popup.classList.add('shine-once');
+        movePopup(evt);
+      });
+    }
+    function movePopup(evt){
+      const pad=14, rect=popup.getBoundingClientRect();
+      let left=evt.clientX+pad, top=evt.clientY+pad;
+      if(left+rect.width>innerWidth) left=evt.clientX-rect.width-pad;
+      if(top+rect.height>innerHeight) top=evt.clientY-rect.height-pad;
+      popup.style.left=left+'px'; popup.style.top=top+'px';
+      // compute light tilt towards cursor
+      const cx = left + rect.width/2;
+      const cy = top + rect.height/2;
+      const dx = (evt.clientX - cx) / (rect.width/2);
+      const dy = (evt.clientY - cy) / (rect.height/2);
+      const max = 8; // degrees
+      popup.style.setProperty('--ry', (dx*max).toFixed(2)+'deg');
+      popup.style.setProperty('--rx', (-dy*max).toFixed(2)+'deg');
+    }
+
+    function selectStudent(key){
+      const s=validStudents.find(x=>x.key===key);
+      if (!s) {
+        console.error(`Student with key ${key} not found`);
+        return;
+      }
+      
+      selectedKey=s.key;
+      
+      // Update DOM elements safely
+      const nameEl = document.getElementById('current-name');
+      const metaEl = document.getElementById('current-meta');
+      const aboutEl = document.getElementById('current-about');
+      const photoEl = document.getElementById('current-photo');
+      
+      if (nameEl) nameEl.textContent = s.name;
+      if (metaEl) metaEl.textContent = s.meta;
+      if (aboutEl) aboutEl.textContent = s.about;
+      
+      if (photoEl) {
+        photoEl.classList.remove('photo-glow');
+        photoEl.style.backgroundImage = `url('${s.photo}')`;
+      }
+      
+      renderStudentList();
+      renderCards(s);
+      
+      // Trigger celebration for high packages
+      const ctcValue = parseFloat((s.company.ctc.match(/([\d.]+)/)||[0,0])[1]);
+      if(ctcValue >= 20) { 
+        if (photoEl) photoEl.classList.add('photo-glow'); 
+        rupeeRain(); 
+      }
+    }
+
+    function renderCards(s){
+      const c=document.getElementById('cards-section');
+      const rings = s.skills.map(sk=>`
+        <div class="ring">
+          <div class="circle" data-target="${sk.lvl}" style="--p:0"><div class="val">0%</div></div>
+          <div class="name">${sk.name}</div>
+        </div>`).join('');
+      c.innerHTML = `
+        <article class="info-card ec-card skill-card" tabindex="0" aria-label="Skills card.">
+          <div class="card-head"><div class="head-icon">🧰</div><div class="title">Skills</div></div>
+          <div class="divider"></div>
+          <div class="ring-grid">${rings}</div>
+        </article>
+
+        <article class="info-card ec-card company-card" tabindex="0" aria-label="Company offer card.">
+          <div class="card-head"><div class="head-icon">🏢</div><div class="title">Company & Offer</div></div>
+          <div class="divider"></div>
+          <div>
+            <div class="row"><span class="co-logo">${initials(s.company.name)}</span>
+              <span class="desc"><b>${s.company.name}</b> • ${s.company.role}</span></div>
+            <div class="desc" style="margin-top:8px;"><span class="muted">Location:</span> <b>${s.company.location}</b></div>
+            <div class="desc" style="margin-top:6px;"><span class="muted">CTC:</span> <b>${s.company.ctc}</b></div>
+            ${s.company.offerId?`<div class="desc" style="margin-top:6px;"><span class="muted">Offer ID:</span> <b>${s.company.offerId}</b></div>`:''}
+            ${s.company.joining?`<div class="desc" style="margin-top:6px;"><span class="muted">Joining:</span> <b>${s.company.joining}</b></div>`:''}
+            <a class="btn" href="#" id="downloadBtn"><span>Download Profile PDF</span></a>
+          </div>
+        </article>`;
+      setTimeout(animateRings, 50);
+  document.getElementById('downloadBtn').addEventListener('click', e=>{e.preventDefault();generateProfilePDF();});
+  // No reveal effect
+  initCardTilt();
+    }
+
+    function animateRings(){
+      document.querySelectorAll('.circle').forEach((el,idx)=>{
+        const target=+el.dataset.target||0;
+        const label=el.querySelector('.val');
+        const t0=performance.now(), dur=900+idx*60;
+        (function step(now){
+          const p=Math.min(1,(now-t0)/dur);
+          const val=Math.round(target*p);
+          el.style.setProperty('--p', val);
+          label.textContent=val+'%';
+          if(p<1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }
+
+    function rupeeRain(){
+      const layer=document.getElementById('celebrate'); layer.innerHTML='';
+      for(let i=0;i<50;i++){
+        const d=document.createElement('div'); d.className='rupee'; d.textContent='₹';
+        d.style.left=(5+Math.random()*90)+'vw';
+        d.style.top=(-5+Math.random()*5)+'vh';
+        d.style.fontSize=(18+Math.random()*14)+'px';
+        d.style.color= i%3===0?'#ffbf00':(i%3===1?'#4e9aff':'#21c26f');
+        d.style.animationDelay=(Math.random()*0.4)+'s';
+        layer.appendChild(d);
+      }
+      setTimeout(()=>{layer.innerHTML='';},2200);
+    }
+
+    const searchBtn=document.getElementById('search-btn');
+    const searchBar=document.getElementById('search-bar');
+    const searchInput=document.getElementById('search-input');
+    
+    // Debounced search for better performance
+    const debouncedSearch = debounce(function(value) {
+      searchTerm = value.trim().toLowerCase();
+      renderStudentList();
+    }, 300);
+    
+    searchBtn.onclick=()=>{searchBtn.style.display="none";searchBar.classList.add("active");setTimeout(()=>searchInput.focus(),60);};
+    searchInput.onblur=()=>{searchBar.classList.remove("active");searchBtn.style.display="flex";};
+    searchInput.oninput=function(){debouncedSearch(this.value);};
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') this.blur();
+    });
+    function initials(name){return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+    renderFilters();
+    renderStudentList();
+    selectStudent(selectedKey);
+  // Unified behavior across devices; no touch-specific class
+  function hidePopup(){ popup.classList.remove('show','shine-once'); popup.style.display='none'; }
+  window.addEventListener('scroll', hidePopup, true);
+  window.addEventListener('resize', hidePopup);
+  document.addEventListener('mouseleave', hidePopup);
+
+    // 3D tilt for hero photo
+    (function initHeroTilt(){
+      try{
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const photo = document.getElementById('current-photo');
+        if(!photo) return;
+        let rafId=0, rx=0, ry=0, tx=0, ty=0;
+  const max=12, damp=0.12;
+        function animate(){
+          rx += (tx - rx) * damp; ry += (ty - ry) * damp;
+          photo.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          if (Math.abs(tx - rx) > 0.01 || Math.abs(ty - ry) > 0.01) rafId=requestAnimationFrame(animate); else rafId=0;
+        }
+        function onMove(e){
+          const rect = photo.getBoundingClientRect();
+          const clientX = e.clientX ?? (e.touches && e.touches[0] && e.touches[0].clientX) ?? 0;
+          const clientY = e.clientY ?? (e.touches && e.touches[0] && e.touches[0].clientY) ?? 0;
+          const x = (clientX - rect.left) / rect.width;
+          const y = (clientY - rect.top) / rect.height;
+          ty = (x - 0.5) * max;
+          tx = (0.5 - y) * max;
+          photo.classList.add('tilt-active');
+          if(!rafId) rafId=requestAnimationFrame(animate);
+        }
+        function onLeave(){ tx=0; ty=0; if(!rafId) rafId=requestAnimationFrame(animate); photo.classList.remove('tilt-active'); }
+        photo.addEventListener('mousemove', onMove);
+        photo.addEventListener('mouseleave', onLeave);
+        photo.addEventListener('touchmove', onMove, { passive:true });
+        photo.addEventListener('touchend', onLeave);
+      }catch(e){ /* no-op */ }
+    })();
+
+    /* 3D tilt effect for student cards */
+    function initStudentTilt(){
+      const cards=document.querySelectorAll('.student-item');
+      cards.forEach(card=>{
+        if(card._tiltBound) return; // avoid double binding
+        card._tiltBound=true;
+        const maxTilt=10; // degrees
+        function handleMove(e){
+          const rect=card.getBoundingClientRect();
+          const x=(e.clientX-rect.left)/rect.width; // 0..1
+          const y=(e.clientY-rect.top)/rect.height; // 0..1
+          const tiltX=( (y-0.5) * maxTilt * -1 );
+          const tiltY=( (x-0.5) * maxTilt );
+          card.classList.add('tilt-active');
+          card.style.transform=`rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateZ(6px)`;
+        }
+        function reset(){
+          card.classList.remove('tilt-active');
+          card.style.transform='translateZ(0)';
+        }
+        card.addEventListener('mousemove', handleMove);
+        card.addEventListener('mouseleave', reset);
+        card.addEventListener('blur', reset);
+      });
+    }
+
+    // Delay skill ring animation until the skills card is revealed (hover/focus) unless touch
+    function initSkillRevealAnimation(){
+      const skillsCard = document.querySelector('.skill-card');
+      if(!skillsCard) return;
+      let started=false;
+      function start(){ if(started) return; started=true; setTimeout(()=>animateRings(),50); }
+      if (skillsCard.classList.contains('revealed')){ start(); }
+      skillsCard.addEventListener('mouseenter', start, { once:true });
+      skillsCard.addEventListener('focus', start, { once:true });
+      skillsCard.addEventListener('cardReveal', start, { once:true });
+    }
+
+    function initCardRevealToggle(){
+      document.querySelectorAll('.reveal-card').forEach(card=>{
+        if(card._revealToggleBound) return; card._revealToggleBound = true;
+        card.addEventListener('pointerdown', (e)=>{
+          // Only trigger programmatic reveal on non-mouse pointers (touch/stylus)
+          if(e.pointerType === 'mouse') return;
+          if(!card.classList.contains('revealed')){
+            e.preventDefault();
+            e.stopPropagation();
+            card.classList.add('revealed');
+            card.dispatchEvent(new CustomEvent('cardReveal'));
+          }
+        }, { capture:true });
+      });
+    }
+
+    // Set radial reveal origin to initial cursor entry point
+    function initDynamicRevealOrigins(){
+      document.querySelectorAll('.ec-card').forEach(card=>{
+        if(card._revealBound) return; card._revealBound=true;
+        card.addEventListener('mouseenter', e=>{
+          const rect=card.getBoundingClientRect();
+          const x=e.clientX-rect.left, y=e.clientY-rect.top;
+          card.style.setProperty('--rx', (x/rect.width*100)+'%');
+          card.style.setProperty('--ry', (y/rect.height*100)+'%');
+        });
+        card.addEventListener('pointerdown', e=>{
+          const rect=card.getBoundingClientRect();
+          const x=(e.clientX ?? (e.touches && e.touches[0] && e.touches[0].clientX) ?? 0)-rect.left;
+          const y=(e.clientY ?? (e.touches && e.touches[0] && e.touches[0].clientY) ?? 0)-rect.top;
+          card.style.setProperty('--rx', (x/rect.width*100)+'%');
+          card.style.setProperty('--ry', (y/rect.height*100)+'%');
+        });
+        card.addEventListener('focus', ()=>{ // keyboard focus center
+          card.style.setProperty('--rx','50%');
+          card.style.setProperty('--ry','50%');
+        });
+      });
+    }
+
+    // 3D tilt for skills/company cards
+    function initCardTilt(){
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = document.querySelectorAll('.ec-card');
+      cards.forEach(card => {
+        if (card._tiltBound) return; card._tiltBound = true;
+  const max = 18; // deg
+        const damp = 0.12; // easing towards target
+        let rafId = 0, rx = 0, ry = 0, tx = 0, ty = 0;
+
+        function animate(){
+          rx += (tx - rx) * damp;
+          ry += (ty - ry) * damp;
+          // stronger base lift + tiny scale for pronounced 3D
+          card.style.transform = `translateY(-6px) translateZ(20px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.015)`;
+          if (Math.abs(tx - rx) > 0.01 || Math.abs(ty - ry) > 0.01) rafId = requestAnimationFrame(animate);
+          else rafId = 0;
+        }
+
+  function onMove(e){
+          const rect = card.getBoundingClientRect();
+          const clientX = e.clientX ?? (e.touches && e.touches[0] && e.touches[0].clientX) ?? 0;
+          const clientY = e.clientY ?? (e.touches && e.touches[0] && e.touches[0].clientY) ?? 0;
+          const x = (clientX - rect.left) / rect.width; // 0..1
+          const y = (clientY - rect.top) / rect.height; // 0..1
+          ty = (x - 0.5) * max;      // rotateY
+          tx = (0.5 - y) * max;      // rotateX (invert y)
+          card.classList.add('tilt-active');
+          if (!rafId) rafId = requestAnimationFrame(animate);
+        }
+  function onLeave(){ tx = 0; ty = 0; if (!rafId) rafId = requestAnimationFrame(animate); card.classList.remove('tilt-active'); }
+  function onBlur(){ card.style.transform = 'none'; rx = ry = tx = ty = 0; if (rafId) cancelAnimationFrame(rafId); rafId = 0; card.classList.remove('tilt-active'); }
+
+        card.addEventListener('mousemove', onMove);
+        card.addEventListener('mouseleave', onLeave);
+        card.addEventListener('blur', onBlur);
+        // Pointer support (touch/stylus)
+        card.addEventListener('pointermove', (e)=>{ if(e.pointerType!=='mouse') onMove(e); });
+        card.addEventListener('pointerleave', (e)=>{ if(e.pointerType!=='mouse') onLeave(); });
+        // Fallback touch events
+        card.addEventListener('touchmove', onMove, { passive:true });
+        card.addEventListener('touchend', onLeave);
+      });
+    }
+
+    async function generateProfilePDF(){
+      const s = validStudents.find(x=>x.key===selectedKey);
+      if(!s){ window.print(); return; }
+      if(!(window.jspdf && window.jspdf.jsPDF)){
+        try { await loadJsPDF(); } catch(e){ console.warn('jsPDF load failed',e); window.print(); return; }
+      }
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        let y=20;
+        doc.setFontSize(20); doc.setTextColor(30,40,60); doc.text(s.name,14,y); y+=10;
+        doc.setFontSize(12); doc.setTextColor(70,80,105); doc.text(s.meta,14,y); y+=10;
+        doc.setDrawColor(210,210,210); doc.line(14,y,196,y); y+=8;
+        doc.setFontSize(15); doc.setTextColor(40,55,120); doc.text('Company & Offer',14,y); y+=10;
+        doc.setFontSize(12); doc.setTextColor(30,40,60);
+        const lines=[`Company: ${s.company.name}`,`Role: ${s.company.role}`,`CTC: ${s.company.ctc}`,`Location: ${s.company.location}`, s.company.offerId?`Offer ID: ${s.company.offerId}`:null, s.company.joining?`Joining: ${s.company.joining}`:null].filter(Boolean);
+        lines.forEach(line=>{ doc.text(line,14,y); y+=7; });
+        y+=5; doc.setFontSize(15); doc.setTextColor(40,55,120); doc.text('Skills',14,y); y+=9; doc.setFontSize(12); doc.setTextColor(30,40,60);
+        s.skills.forEach(sk=>{ doc.text(`${sk.name}: ${sk.lvl}%`,14,y); y+=6; if(y>270){ doc.addPage(); y=20; }});
+        const fname = `${s.name.replace(/[^a-z0-9]+/gi,'_')}_profile.pdf`;
+        doc.save(fname);
+      } catch(err){ console.warn('PDF failed',err); window.print(); }
+    }
+    function loadJsPDF(){
+      return new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+        script.onload=()=>resolve();
+        script.onerror=()=>reject(new Error('Failed jsPDF load'));
+        document.head.appendChild(script);
+      });
+    }
+  </script>
+</body>
+</html>
