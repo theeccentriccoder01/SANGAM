@@ -1,0 +1,721 @@
+html, body {
+    height: 100% !important;
+    overflow: hidden !important; /* prevent whole page from scrolling on clubs page */
+}
+.dashboard-container {
+    height: 100vh !important; /* lock app shell to viewport on clubs page */
+    overflow: hidden !important; /* disable page-level scrolling */
+}
+/* Scoped Clubs UI styles adapted from club/club.html, prefixed under .clubs-container to avoid leaking */
+
+:root {
+    --club-brand: #e31e24;
+    --club-accent: #4e9aff;
+}
+
+.dashboard-container > main {
+    height: calc(100vh - 60px) !important; /* header is fixed at 60px */
+    overflow: hidden !important; /* prevent page scroll; delegate to internal scrollers */
+    overscroll-behavior: none;
+}
+
+.clubs-container {
+    position: fixed; /* pin below fixed header */
+    top: 60px; /* header height */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 100px 1fr 300px;
+    grid-template-rows: 1fr; /* single row sized to container height */
+    grid-auto-rows: 1fr; /* keep single-row grid sized to the container */
+    max-width: 1200px;
+    min-height: 0; /* allow container to fit viewport without forcing page scroll */
+    border-radius: 28px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.10);
+    margin: 0 auto;
+    overscroll-behavior: none; /* prevent scroll chaining to page */
+}
+
+.clubs-container .sidebar {
+    background: linear-gradient(180deg, rgba(227, 30, 36, 0.95) 0%, rgba(183, 24, 29, 0.96) 55%, rgba(126, 16, 19, 0.98) 100%), radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 0 10px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    min-height: 0
+}
+
+.clubs-container .sidebar::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .06), rgba(255, 255, 255, .25), rgba(0, 0, 0, .06))
+}
+
+.clubs-container .su-crest {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff 0%, #ffe8e8 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15), inset 0 0 0 2px rgba(227, 30, 36, .15);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--club-brand);
+    margin-bottom: 0
+}
+
+.clubs-container .su-tag {
+    margin-top: 8px;
+    font-size: 11.5px;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: .9;
+    font-weight: 600;
+    text-align: center
+}
+
+.clubs-container .su-divider {
+    width: 68%;
+    height: 1px;
+    margin: 14px 0 12px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent)
+}
+
+.clubs-container .sidebar-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+}
+
+.clubs-container .search-icon {
+    margin: 6px 0 12px;
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #191b1e;
+    border-radius: 8px;
+    color: #fff;
+    border: none;
+    transition: background 0.18s
+}
+
+.clubs-container .search-icon:hover,
+.clubs-container .search-icon.active {
+    background: #fff;
+    color: var(--club-brand);
+    border-color: #fff
+}
+
+.clubs-container .search-bar {
+    width: 84%;
+    margin: 0 0 12px 0;
+    display: none
+}
+
+.clubs-container .search-bar.active {
+    display: block
+}
+
+.clubs-container .search-bar input {
+    width: 100%;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .9);
+    color: #222;
+    font-size: 14px;
+    outline: none
+}
+
+.clubs-container .filter-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 40px 0 16px;
+    width: 100%;
+    align-items: center
+}
+
+.clubs-container .filter-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 9px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .18s
+}
+
+.clubs-container .filter-btn:hover {
+    background: #fff;
+    color: var(--club-brand);
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .18)
+}
+
+.clubs-container .filter-btn.active {
+    display: none !important;
+}
+
+.clubs-container .main {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    background: radial-gradient(circle at 18% 24%, rgba(78, 154, 255, 0.08) 0%, transparent 60%), radial-gradient(circle at 82% 70%, rgba(227, 30, 36, 0.09) 0%, transparent 65%);
+        overflow: hidden; /* Keep left side fixed within the container; prevent inner scrolling */
+    min-height: 0
+}
+
+.clubs-container .main:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(60deg, rgba(255, 255, 255, 0.25) 0.5px, transparent 0), linear-gradient(0deg, rgba(255, 255, 255, 0.3) 0.5px, transparent 0);
+    background-size: 38px 38px;
+    opacity: .35;
+    pointer-events: none
+}
+
+.clubs-container .club-details-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap
+}
+
+.clubs-container .club-info {
+    max-width: 430px;
+    flex: 1 1 230px;
+    min-width: 220px
+}
+
+.clubs-container .club-info h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0
+}
+
+.clubs-container .club-info h4 {
+    color: #3a67ae;
+    font-weight: 500;
+    margin: 7px 0 0 0
+}
+
+.clubs-container .club-info p {
+    color: #555;
+    margin-top: 14px;
+    font-size: 15.2px;
+    line-height: 1.6
+}
+
+.clubs-container .club-image-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    min-width: 190px;
+    min-height: 190px;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.1s ease-out;
+    transform-origin: center center
+}
+
+.clubs-container .club-image-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 230px;
+    height: 230px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%), conic-gradient(from 0deg, var(--club-accent), var(--club-brand), var(--club-accent));
+    animation: ringPulse 6s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .18));
+    z-index: 1;
+    transition: filter 0.3s ease, transform 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(78, 154, 255, 0.15), 0 4px 16px rgba(227, 30, 36, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.1)
+}
+
+.clubs-container .club-image-ring:before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    background: linear-gradient(175deg, #ffffff 0%, #f2f6ff 100%);
+    border-radius: 50%;
+    z-index: 0
+}
+
+.clubs-container .ring-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160px;
+    height: 160px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 8px solid var(--club-accent);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 8px 22px rgba(30, 55, 90, .18);
+    z-index: 2;
+    transition: all 0.3s ease
+}
+
+.clubs-container .members-orbit {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 3
+}
+
+.clubs-container .member-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    position: absolute;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    background: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+    pointer-events: auto
+}
+
+.clubs-container .member-avatar:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    box-shadow: 0 0 18px var(--club-accent)
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .18))
+    }
+
+    50% {
+        filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .22))
+    }
+}
+
+.clubs-container .cards-section {
+    margin-top: 55px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap
+}
+
+.clubs-container .info-card {
+    flex: 1 1 230px;
+    min-width: 240px;
+    max-width: 350px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(78, 154, 255, 0.12), 0 4px 16px rgba(227, 30, 36, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    padding: 28px 27px 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden
+}
+
+.clubs-container .info-card .title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1a2332;
+    letter-spacing: .2px
+}
+
+.clubs-container .info-card .desc {
+    font-size: 15.1px;
+    color: #2a3441;
+    font-style: italic
+}
+
+.clubs-container .info-card .event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+.clubs-container .info-card .event-list li {
+    margin-bottom: 7px;
+    padding-left: 23px;
+    position: relative;
+    font-size: 15.2px;
+    color: #2a3441
+}
+
+.clubs-container .info-card .event-list li:before {
+    content: "";
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(78, 154, 255, 0.8), rgba(78, 154, 255, 0.6));
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: absolute;
+    left: 0;
+    top: 1.5px;
+    box-shadow: 0 2px 4px rgba(78, 154, 255, 0.3)
+}
+
+.clubs-container .info-card .event-list li:after {
+    content: '✔';
+    position: absolute;
+    left: 4.5px;
+    top: 0.5px;
+    font-size: 13px;
+    color: #fff
+}
+
+.clubs-container .right-panel {
+    background: linear-gradient(180deg, #f5f7fc 0%, #eef2f9 100%);
+    border-left: 1px solid #dde6f5;
+    padding: 18px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+        overflow: hidden; /* Make right column a flex column so header and apply panel stay fixed */
+    min-height: 0
+}
+
+.clubs-container .rp-header {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #25324b;
+    text-transform: uppercase
+}
+
+.clubs-container .rp-search-hint {
+    font-size: 12.2px;
+    color: #5a6b84;
+    margin-top: -4px
+}
+
+.clubs-container .rp-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d9e3f3 20%, #d9e3f3 80%, transparent);
+    margin: 2px 0 4px
+}
+
+.clubs-container .rp-list {
+    flex: 1 1 auto; /* take remaining space in right panel */
+    min-height: 0; /* allow shrinking to enable scrolling */
+    overflow-y: auto; /* Right panel: make list independently scrollable */
+    overscroll-behavior: contain; /* prevent scroll chaining to the page */
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column
+}
+
+.clubs-container .club-item {
+    border: 1px solid transparent;
+    background: #ffffff;
+    padding: 12px 12px 11px;
+    border-radius: 14px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 8px rgba(30, 55, 90, 0.06);
+    transition: background .18s, transform .18s, box-shadow .22s, border-color .22s;
+    text-decoration: none
+}
+
+.clubs-container .club-item:hover {
+    background: #f0f6ff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(40, 70, 120, 0.15)
+}
+
+.clubs-container .club-item.active {
+    background: #e3eeff;
+    border-color: #b9d4ff;
+    box-shadow: 0 10px 24px rgba(40, 70, 120, 0.18)
+}
+
+.clubs-container .club-thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #f2f6fd;
+    border: 1px solid #d7e3f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #2d4263;
+    flex-shrink: 0
+}
+
+.clubs-container .club-details h5 {
+    font-size: 14.6px;
+    font-weight: 600;
+    color: #23324b;
+    line-height: 1.15;
+    margin-bottom: 2px
+}
+
+.clubs-container .club-details small {
+    font-size: 12.2px;
+    color: #5d6c82
+}
+
+.clubs-container .club-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.clubs-container .join-btn {
+    position: relative;
+    border: 1px solid var(--club-accent);
+    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+    color: #1557b5;
+    font-size: 13.8px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: .3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .22s, box-shadow .22s, transform .18s, border-color .22s
+}
+
+.clubs-container .join-btn:hover {
+    background: #fff;
+    color: #124c9f;
+    box-shadow: 0 6px 18px rgba(60, 95, 155, .18);
+    transform: translateY(-2px)
+}
+
+.clubs-container .join-btn:active {
+    transform: translateY(0)
+}
+
+/* Club Join Modal */
+.club-modal { position: fixed; inset: 0; display: none; z-index: 2000; }
+.club-modal[aria-hidden="false"] { display: block; }
+.club-modal__backdrop { position: absolute; inset: 0; background: rgba(17,24,39,.55); backdrop-filter: blur(2px); }
+.club-modal__dialog { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 80vh; background: #fff; border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden; }
+.club-modal__header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #e5e7eb; }
+.club-modal__header h2 { font-size: 16px; font-weight: 800; letter-spacing: -.2px; margin: 0; color: #111827; }
+.club-modal__close { background: transparent; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: #6b7280; padding: 2px 6px; border-radius: 8px; }
+.club-modal__close:hover { background: #f1f5f9; color: #111827; }
+.club-modal__body { padding: 16px; overflow: auto; }
+.club-modal__body label { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #374151; text-transform: uppercase; }
+.club-modal__body textarea,
+.club-modal__body input[type="text"],
+.club-modal__body input[type="radio"],
+.club-modal__body input[type="checkbox"] { font-size: 14px; }
+.club-modal__body textarea { background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px 16px; color:#1f2937; width:100%; }
+.club-modal__body textarea:focus { outline:none; border-color:#dc143c; box-shadow:0 0 0 3px rgba(220,20,60,.12); }
+.club-modal__cancel { background: #e5e7eb; color: #111827; border: none; padding: 10px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+.club-modal__cancel:hover { background: #d1d5db; }
+
+@media (max-width:1200px) {
+    .clubs-container {
+        width: 100%
+    }
+
+    .clubs-container .right-panel {
+        padding: 16px 12px 12px
+    }
+
+    .clubs-container .club-item {
+        margin-bottom: 12px
+    }
+}
+
+@media (max-width:900px) {
+    /* On mobile, revert to normal page scroll since right panel is hidden */
+    html, body { height: auto; overflow: auto; }
+    .dashboard-container { height: auto; overflow: visible; }
+    .dashboard-container > main { height: auto; overflow: visible; }
+    .clubs-container { position: static; height: auto; grid-template-columns: 70px 1fr; }
+    .clubs-container .main { overflow: visible; }
+    .clubs-container .right-panel { display: none; }
+
+    .clubs-container .sidebar {
+        padding: 10px 6px
+    }
+
+    .clubs-container .su-crest {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 22px;
+        margin: 0 6px
+    }
+
+    .clubs-container .filter-btn,
+    .clubs-container .search-icon {
+        width: 38px;
+        height: 38px
+    }
+}
+
+@media (max-width:700px) {
+    .clubs-container {
+        display: block;
+        width: 100%
+    }
+
+    .clubs-container .sidebar {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border-radius: 0 0 18px 18px;
+        justify-content: flex-start
+    }
+
+    .clubs-container .sidebar-content {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        gap: 0
+    }
+
+    .clubs-container .search-icon,
+    .clubs-container .search-bar {
+        margin: 10px 8px
+    }
+
+    .clubs-container .filter-column {
+        flex-direction: row !important;
+        gap: 11px;
+        margin: 0 0 0 10px;
+        align-items: center
+    }
+
+    .clubs-container .main {
+        padding: 24px 6vw
+    }
+
+    .clubs-container .club-details-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px
+    }
+
+    .clubs-container .club-image-wrapper {
+        width: 200px;
+        height: 200px;
+        min-width: 140px;
+        min-height: 140px
+    }
+
+    .clubs-container .ring-center {
+        width: 110px;
+        height: 110px;
+        border-width: 5px
+    }
+
+    .clubs-container .members-orbit {
+        width: 200px;
+        height: 200px
+    }
+
+    .clubs-container .cards-section {
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 30px
+    }
+
+    .clubs-container .info-card {
+        min-width: 0;
+        max-width: 100%
+    }
+}
+
+@media (max-width:460px) {
+    .clubs-container .main {
+        padding: 12px 2vw
+    }
+
+    .clubs-container .club-info h2 {
+        font-size: 20px
+    }
+
+    .clubs-container .club-info h4 {
+        font-size: 13.5px
+    }
+
+    .clubs-container .club-info p {
+        font-size: 13px
+    }
+
+    .clubs-container .club-details-wrapper {
+        gap: 12px
+    }
+
+    .clubs-container .cards-section {
+        gap: 10px
+    }
+
+    .clubs-container .sidebar {
+        min-width: 0
+    }
+}
+
+/* Apply panel fields inside right panel */
+.clubs-container #applyPanel textarea,
+.clubs-container #applyPanel input {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #1f2937
+}
+
+.clubs-container #applyPanel input:focus,
+.clubs-container #applyPanel textarea:focus {
+    outline: none;
+    border-color: #dc143c;
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, .15)
+}

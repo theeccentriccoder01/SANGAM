@@ -1,0 +1,660 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
+    background-color: var(--secondary-bg, #f8f9fa);
+    color: var(--text-primary, #1f2937);
+    line-height: 1.6;
+}
+
+.mentorship-page {
+    /* account for fixed header height */
+    padding-top: 88px;
+}
+
+/* Generic card + utility styles (aligned with dashboard look) */
+.card {
+    background: var(--primary-bg, #ffffff);
+    border: 1px solid var(--border-light, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card+.card {
+    margin-top: 12px;
+}
+
+.pad {
+    padding: 1rem;
+}
+
+.muted {
+    color: #6b7280;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    background: var(--red-100, #FEE2E2);
+    color: var(--red-700, #B91C1C);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn.primary {
+    background: var(--mentor-accent);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: var(--mentor-accent-dark);
+}
+
+.btn.ghost {
+    background: #fff;
+    color: var(--mentor-accent-dark);
+    border-color: rgba(220, 20, 60, 0.22);
+}
+
+.btn.ghost:hover {
+    background: rgba(220, 20, 60, 0.05);
+}
+
+.alert {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #d1fae5;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.grid-2 label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.grid-2 input,
+.grid-2 select,
+.grid-2 textarea {
+    padding: 0.6rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.program-row,
+.request-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-top: 1px solid #f1f5f9;
+}
+
+.program-row:first-of-type,
+.request-row:first-of-type {
+    border-top: 0;
+}
+
+/* Removed page hero header; we keep only the in-page search row */
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Theme variables for mentor button (easy to change) */
+:root {
+    /* Inherit from site theme with sensible fallbacks */
+    --mentor-accent: var(--accent-red, #DC143C);
+    --mentor-accent-dark: var(--accent-red-hover, #B91C1C);
+    --mentor-accent-foreground: #ffffff;
+}
+
+/* Hero search and minimal 'Become a Mentor' button styles */
+.hero-search {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Scope search input to hero to avoid overriding header search */
+.hero-search .search-input {
+    width: 100%;
+    max-width: 600px;
+    padding: 0.75rem 1rem 0.75rem 2.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-light, #e5e7eb);
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.06);
+    outline: none;
+    transition: box-shadow 160ms ease, transform 120ms ease;
+    font-size: 0.95rem;
+}
+
+.hero-search .search-input:focus {
+    /* Red-tinted focus shadow */
+    box-shadow: 0 10px 30px rgba(220, 20, 60, 0.15);
+    transform: translateY(-1px);
+}
+
+.become-mentor {
+    padding: 0.56rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(220, 20, 60, 0.12);
+    background: linear-gradient(180deg, rgba(220, 20, 60, 0.08), rgba(220, 20, 60, 0.03));
+    color: var(--mentor-accent-dark);
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(220, 20, 60, 0.06);
+    transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease, background 180ms ease, color 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.become-mentor {
+    padding: 0.56rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(220, 20, 60, 0.12);
+    background: linear-gradient(180deg, rgba(220, 20, 60, 0.08), rgba(220, 20, 60, 0.03));
+    color: var(--mentor-accent-dark);
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px rgba(220, 20, 60, 0.06);
+    transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease, background 180ms ease, color 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.become-mentor:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(220, 20, 60, 0.12);
+    background: linear-gradient(180deg, var(--mentor-accent), var(--mentor-accent-dark));
+    /* red fill */
+    color: var(--mentor-accent-foreground);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+.become-mentor:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 520px) {
+    .search-input {
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero-search {
+        gap: 0.5rem;
+        padding: 0 1rem;
+    }
+
+    .become-mentor {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Modal styles for Become a Mentor form */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+}
+
+.modal {
+    background: #fff;
+    width: 96%;
+    max-width: 720px;
+    /* give more room for two-column fields */
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(220, 20, 60, 0.22);
+    max-height: 80vh;
+    overflow: auto;
+    border: 1.5px solid var(--mentor-accent);
+    color: #0f172a;
+}
+
+.modal h3 {
+    margin-bottom: 0.5rem;
+    color: #7f1d1d;
+    font-size: 1.125rem;
+}
+
+.modal p {
+    margin-bottom: 1rem;
+    color: var(--mentor-accent);
+    font-size: 0.95rem;
+}
+
+.modal .form-row {
+    margin-bottom: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.modal label {
+    font-size: 0.95rem;
+    color: #1e3a8a;
+}
+
+.modal input,
+.modal textarea,
+.modal select {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid #e6eef8;
+    box-sizing: border-box;
+    background: #fff;
+    color: #0f172a;
+}
+
+/* two-column helper inside modal */
+.modal .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.modal .full {
+    grid-column: 1 / -1;
+}
+
+/* expertise tags inside modal */
+#modal-expertise-tags .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.6rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
+.btn-secondary {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.btn-primary {
+    padding: 0.56rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background: var(--mentor-accent);
+    color: var(--mentor-accent-foreground);
+    cursor: pointer;
+}
+
+/* checkbox helper for consistent alignment and spacing */
+.checkbox-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: 0 0 20px;
+}
+
+/* expertise tag spacing tweaks */
+#modal-expertise-tags .tag,
+.expertise-tags .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    margin: 0.25rem;
+}
+
+@media (max-width: 640px) {
+    .modal {
+        padding: 1rem;
+        width: 94%;
+        max-width: 520px;
+    }
+
+    .modal .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* Layout: main content + sidebar. Desktop shows sidebar on the left and vertically centered. */
+.main-content {
+    display: flex;
+    flex-direction: row;
+    /* place sidebar on the left (normal flow) */
+    align-items: flex-start;
+    /* align to top so sidebar sits below the hero */
+    gap: 2rem;
+    margin: 4rem 0;
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--primary-bg, #ffffff);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-light, #e5e7eb);
+    height: fit-content;
+    position: sticky;
+    /* keep visible while scrolling */
+    top: 2rem;
+    /* sit near the top (below hero) */
+    transform: none;
+}
+
+.sidebar h3 {
+    color: #7f1d1d;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.filter-group select,
+.filter-group input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* Show two mentor cards per row on wider screens, fall back to one column on small screens */
+.mentorship-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* two columns */
+    gap: 1.25rem;
+}
+
+.mentor-card {
+    background: var(--primary-bg, #ffffff);
+    border-radius: 12px;
+    border: 1px solid var(--border-light, #e5e7eb);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.mentor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(185, 28, 28, 0.15);
+    border-color: var(--mentor-accent);
+}
+
+.mentor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-red, #DC143C), var(--accent-red-hover, #B91C1C));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 1.5rem auto 1rem;
+}
+
+.card-content {
+    padding: 0 1.5rem 1.5rem;
+}
+
+.program-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--red-700, #B91C1C);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.mentor-name {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Programs grid for mentor console */
+.programs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.program-card {
+    background: var(--primary-bg, #ffffff);
+    border: 1px solid var(--border-light, #e5e7eb);
+    border-radius: 12px;
+    padding: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.program-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(185, 28, 28, 0.15);
+    border-color: var(--mentor-accent);
+}
+
+.program-card .title {
+    font-weight: 700;
+    color: var(--red-700, #B91C1C);
+    margin-bottom: 4px;
+}
+
+.program-card .meta {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.program-card .actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* Sidebar sizing for student view */
+.sidebar .search-input {
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-light, #e5e7eb);
+}
+
+.results-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0.5rem 0;
+}
+
+.expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
+.tag {
+    background: var(--red-100, #FEE2E2);
+    color: var(--red-700, #B91C1C);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.duration {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.request-btn {
+    width: 100%;
+    background: var(--mentor-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.request-btn:hover {
+    background: var(--mentor-accent-dark);
+}
+
+.results-header {
+    margin-bottom: 1.5rem;
+    color: #475569;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: static;
+        transform: none;
+        top: auto;
+    }
+
+    .mentorship-grid {
+        grid-template-columns: 1fr;
+        /* single column on small screens */
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+
+.hero-search-inline {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.hero-search-inline .search-input-wrap {
+    position: relative;
+    display: inline-block;
+    width: 60%;
+    max-width: 600px;
+}
+
+.hero-search-inline .search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 1.2rem;
+    pointer-events: none;
+}
